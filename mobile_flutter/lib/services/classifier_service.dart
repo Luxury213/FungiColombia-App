@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:flutter/services.dart' show rootBundle;
@@ -93,7 +94,8 @@ class ClassifierService {
     }
   }
 
-  /// Preprocesses raw image bytes into NCHW [1, 3, H, W] Float32List.
+  /// Preprocesses raw image bytes into NCHW [1, 3, H, W] Float32List
+  /// using a centered square crop followed by bilinear resize.
   static Float32List preprocessBytes({
     required Uint8List imageBytes,
     required int width,
@@ -106,8 +108,19 @@ class ClassifierService {
       throw const FormatException('No se pudo decodificar la imagen seleccionada.');
     }
 
-    final resized = img.copyResize(
+    final cropSize = math.min(decoded.width, decoded.height);
+    final offsetX = (decoded.width - cropSize) ~/ 2;
+    final offsetY = (decoded.height - cropSize) ~/ 2;
+    final cropped = img.copyCrop(
       decoded,
+      x: offsetX,
+      y: offsetY,
+      width: cropSize,
+      height: cropSize,
+    );
+
+    final resized = img.copyResize(
+      cropped,
       width: width,
       height: height,
       interpolation: img.Interpolation.linear,
@@ -152,12 +165,14 @@ class ClassifierService {
     }
 
     final sw = Stopwatch()..start();
-    final tensor = preprocessBytes(
-      imageBytes: imageBytes,
-      width: cfg.inputWidth,
-      height: cfg.inputHeight,
-      mean: cfg.mean,
-      std: cfg.std,
+    final tensor = await Isolate.run(
+      () => preprocessBytes(
+        imageBytes: imageBytes,
+        width: cfg.inputWidth,
+        height: cfg.inputHeight,
+        mean: cfg.mean,
+        std: cfg.std,
+      ),
     );
 
     final inputVal = await OrtValue.fromList(

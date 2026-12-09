@@ -44,6 +44,7 @@ class _HomeShellState extends State<_HomeShell> {
   final LocalHistoryDb _historyDb = LocalHistoryDb();
 
   int _tabIndex = 0;
+  int _historyVersion = 0;
   bool _loading = true;
   bool _contributionConsent = false;
 
@@ -123,12 +124,15 @@ class _HomeShellState extends State<_HomeShell> {
                   classifier: _classifier,
                   historyDb: _historyDb,
                   contributionConsent: _contributionConsent,
+                  onObservationSaved: () =>
+                      setState(() => _historyVersion += 1),
                 ),
                 CatalogScreen(catalog: _catalog),
                 HistoryScreen(
                   historyDb: _historyDb,
                   contributionConsent: _contributionConsent,
                   onConsentChanged: _updateConsent,
+                  historyVersion: _historyVersion,
                 ),
               ],
             ),

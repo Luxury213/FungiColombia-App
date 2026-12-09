@@ -20,12 +20,14 @@ class ScannerScreen extends StatefulWidget {
     required this.classifier,
     required this.historyDb,
     required this.contributionConsent,
+    this.onObservationSaved,
   });
 
   final CatalogRepository catalog;
   final ClassifierService classifier;
   final LocalHistoryDb historyDb;
   final bool contributionConsent;
+  final VoidCallback? onObservationSaved;
 
   @override
   State<ScannerScreen> createState() => _ScannerScreenState();
@@ -139,6 +141,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
     );
 
     if (!mounted) return;
+    widget.onObservationSaved?.call();
     setState(() => _saved = true);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

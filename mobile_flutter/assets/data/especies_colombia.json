@@ -1,7 +1,7 @@
 {
-  "catalog_version": "0.2.0-plan-b-28-species",
-  "region": "Colombia (GBIF country=CO verified occurrences + Global/Neotropical training pool)",
-  "disclaimer": "Educational and biosecurity screening support only. Visual classification never confirms edibility.",
+  "catalog_version": "0.3.0-plan-b-28-species-es",
+  "region": "Colombia (ocurrencias verificadas en GBIF country=CO + pool Global/Neotropical)",
+  "disclaimer": "Uso educativo y de tamizaje únicamente. La clasificación visual nunca confirma comestibilidad.",
   "species": [
     {
       "id": "amanita_muscaria",
@@ -10,8 +10,8 @@
       "toxicity_level": "TOXIC",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 1221,
-      "colombia_notes": "Introduced mycorrhizal fungus associated with pine/oak plantations in Cundinamarca, Boyaca, and Antioquia.",
-      "safety_note": "Contains ibotenic acid and muscimol. Strictly non-edible; neurotoxic."
+      "colombia_notes": "Hongo micorrícico introducido, asociado a plantaciones de pino y roble en Cundinamarca, Boyacá y Antioquia.",
+      "safety_note": "Contiene ácido iboténico y muscimol. Estrictamente no comestible; especie neurotóxica."
     },
     {
       "id": "chlorophyllum_molybdites",
@@ -20,8 +20,8 @@
       "toxicity_level": "TOXIC",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 37,
-      "colombia_notes": "Frequent in urban lawns, pastures, and warm/temperate valleys across Colombia after rain.",
-      "safety_note": "Leading cause of gastrointestinal mushroom poisoning in lawns; produces greenish spore print."
+      "colombia_notes": "Frecuente en prados urbanos, potreros y valles cálidos o templados de Colombia después de las lluvias.",
+      "safety_note": "Principal causa de intoxicación gastrointestinal por hongos de césped; produce esporada verdosa."
     },
     {
       "id": "amanita_flavoconia",
@@ -30,8 +30,8 @@
       "toxicity_level": "TOXIC",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 58,
-      "colombia_notes": "Yellow-orange Amanita associated with oak (Quercus humboldtii) forests in the Colombian Andes.",
-      "safety_note": "Suspected toxic Amanita species; never consume."
+      "colombia_notes": "Amanita amarillo-anaranjada asociada a robledales (Quercus humboldtii) en los Andes colombianos.",
+      "safety_note": "Especie de Amanita con sospecha de toxicidad; no consumir bajo ninguna circunstancia."
     },
     {
       "id": "amanita_brunneolocularis",
@@ -40,8 +40,8 @@
       "toxicity_level": "TOXIC",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 59,
-      "colombia_notes": "Neotropical Amanita associated with Andean oak forests in Colombia.",
-      "safety_note": "High-risk Amanita genus; treat as toxic / inedible."
+      "colombia_notes": "Amanita neotropical asociada a bosques andinos de roble en Colombia.",
+      "safety_note": "Género Amanita de alto riesgo; tratar como especie tóxica / no comestible."
     },
     {
       "id": "psilocybe_cubensis",
@@ -50,8 +50,8 @@
       "toxicity_level": "PSYCHOACTIVE_TOXIC_CAUTION",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 434,
-      "colombia_notes": "Very common coprophilous fungus on cattle pastures across warm and temperate regions of Colombia.",
-      "safety_note": "Contains psilocybin/psilocin; psychoactive and subject to strict legal/medical caution."
+      "colombia_notes": "Muy común sobre estiércol en potreros ganaderos de climas cálidos y templados de Colombia.",
+      "safety_note": "Contiene psilocibina y psilocina; especie psicoactiva sujeta a estricta precaución médica y legal."
     },
     {
       "id": "psilocybe_zapotecorum",
@@ -60,8 +60,8 @@
       "toxicity_level": "PSYCHOACTIVE_TOXIC_CAUTION",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 317,
-      "colombia_notes": "Found on humid clay banks and montane grasslands in the Colombian Andes.",
-      "safety_note": "Psychoactive species; do not consume."
+      "colombia_notes": "Crece sobre taludes arcillosos húmedos y pastizales de montaña en los Andes colombianos.",
+      "safety_note": "Especie psicoactiva; no consumir."
     },
     {
       "id": "psilocybe_caerulescens",
@@ -70,8 +70,8 @@
       "toxicity_level": "PSYCHOACTIVE_TOXIC_CAUTION",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 195,
-      "colombia_notes": "Grows on disturbed humid soils and sugarcane bagasse/woody debris in Neotropical highlands.",
-      "safety_note": "Psychoactive species; do not consume."
+      "colombia_notes": "Habita suelos húmedos removidos, bagazo de caña y restos leñosos en zonas altas neotropicales.",
+      "safety_note": "Especie psicoactiva; no consumir."
     },
     {
       "id": "panaeolus_cyanescens",
@@ -80,8 +80,8 @@
       "toxicity_level": "PSYCHOACTIVE_TOXIC_CAUTION",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 56,
-      "colombia_notes": "Coprophilous pasture mushroom in warm/tropical cattle zones of Colombia.",
-      "safety_note": "Potent psychoactive species; do not consume."
+      "colombia_notes": "Hongo coprófilo de potreros ganaderos en zonas cálidas y tropicales de Colombia.",
+      "safety_note": "Especie psicoactiva de alta potencia; no consumir."
     },
     {
       "id": "panaeolus_antillarum",
@@ -90,8 +90,8 @@
       "toxicity_level": "INEDIBLE_CAUTION",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 124,
-      "colombia_notes": "Widespread coprophilous species in Colombian pastures, often co-occurring with Psilocybe cubensis.",
-      "safety_note": "Inedible; frequently confused with psychoactive or toxic pasture species."
+      "colombia_notes": "Especie coprófila muy extendida en potreros colombianos; suele compartir hábitat con Psilocybe cubensis.",
+      "safety_note": "No comestible; se confunde con frecuencia con especies tóxicas o psicoactivas de potrero."
     },
     {
       "id": "macrolepiota_colombiana",
@@ -100,8 +100,8 @@
       "toxicity_level": "INEDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 120,
-      "colombia_notes": "Native Colombian parasol species described from Andean forests and pastures.",
-      "safety_note": "Visually similar to toxic Chlorophyllum molybdites; never consume without spore-print and expert verification."
+      "colombia_notes": "Especie nativa descrita en bosques andinos y praderas de Colombia.",
+      "safety_note": "Muy similar visualmente a Chlorophyllum molybdites (tóxica); nunca consumir sin esporada y verificación experta."
     },
     {
       "id": "pleurotus_ostreatus",
@@ -110,8 +110,8 @@
       "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 10,
-      "colombia_notes": "Both wild observations and major cultivated commercial agro-mushroom in Colombia.",
-      "safety_note": "Wild specimens still require expert verification against toxic wood-inhabiting look-alikes."
+      "colombia_notes": "Presente en avistamientos silvestres y principal hongo comercial cultivado en la agroindustria colombiana.",
+      "safety_note": "Los ejemplares silvestres requieren verificación experta frente a especies lignícolas tóxicas parecidas."
     },
     {
       "id": "coprinus_comatus",
@@ -120,18 +120,18 @@
       "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 152,
-      "colombia_notes": "Found in high-altitude grasslands and parks in Bogota, Boyaca, and Cundinamarca.",
-      "safety_note": "Deliquesces quickly into black ink; avoid confusion with Coprinopsis atramentaria."
+      "colombia_notes": "Frecuente en praderas de clima frío y parques de Bogotá, Boyacá y Cundinamarca.",
+      "safety_note": "Se licúa rápidamente en tinta negra; evitar confusión con Coprinopsis atramentaria."
     },
     {
       "id": "lactarius_indigo",
       "scientific_name": "Lactarius indigo",
-      "common_names_co": ["Hongo azul", "Niscalo azul"],
+      "common_names_co": ["Hongo azul", "Níscalo azul"],
       "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 80,
-      "colombia_notes": "Distinctive indigo-blue milk cap growing under Andean oak (Quercus humboldtii) in Colombia.",
-      "safety_note": "Distinctive blue latex; confirm absence of look-alikes before any culinary use."
+      "colombia_notes": "Especie distintiva de color azul añil que crece bajo robles andinos (Quercus humboldtii) en Colombia.",
+      "safety_note": "Presenta látex azul característico; confirmar ausencia de especies parecidas antes de cualquier uso."
     },
     {
       "id": "tremella_fuciformis",
@@ -140,8 +140,8 @@
       "toxicity_level": "EDIBLE_OR_MEDICINAL_CONFIRM",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 93,
-      "colombia_notes": "Gelatinous white fungus parasitic on Annulohypoxylon on decaying wood in humid Colombian forests.",
-      "safety_note": "Requires expert confirmation on wild wood substrates."
+      "colombia_notes": "Hongo gelatinoso blanco parásito sobre madera en descomposición en bosques húmedos colombianos.",
+      "safety_note": "Requiere confirmación taxonómica experta sobre sustratos de madera silvestre."
     },
     {
       "id": "auricularia_delicata",
@@ -150,8 +150,8 @@
       "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 70,
-      "colombia_notes": "Common tropical jelly fungus with reticulate underside on fallen wood across Colombia.",
-      "safety_note": "Confirm clean substrate and taxonomy before any use."
+      "colombia_notes": "Hongo gelatinoso tropical común con superficie inferior reticulada sobre troncos caídos en Colombia.",
+      "safety_note": "Confirmar sustrato limpio e identificación experta antes de cualquier uso."
     },
     {
       "id": "macrocybe_titans",
@@ -160,8 +160,8 @@
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 84,
-      "colombia_notes": "Massive Neotropical agaric forming huge clusters in warm Colombian pastures and forest edges.",
-      "safety_note": "Edibility disputed/unconfirmed for wild tropical strains; treat with caution."
+      "colombia_notes": "Agárico neotropical de gran tamaño que forma racimos masivos en potreros y bordes de bosque cálidos.",
+      "safety_note": "Comestibilidad debatida o no confirmada en cepas silvestres tropicales; tratar con precaución."
     },
     {
       "id": "cookeina_tricholoma",
@@ -170,8 +170,8 @@
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 183,
-      "colombia_notes": "Hairy scarlet/orange cup fungus widespread on wet twigs in lowland and premontane Colombian forests.",
-      "safety_note": "Ecological/ornamental interest; not culinary."
+      "colombia_notes": "Hongo en forma de copa escarlata o naranja con pelillos finos sobre ramas húmedas en bosques tropicales.",
+      "safety_note": "De interés ecológico y ornamental; no es de uso culinario."
     },
     {
       "id": "cookeina_speciosa",
@@ -180,8 +180,8 @@
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 94,
-      "colombia_notes": "Smooth-rimmed tropical cup fungus on decaying branches in humid Neotropical forests.",
-      "safety_note": "Ecological/ornamental interest; not recommended for consumption."
+      "colombia_notes": "Hongo de copa tropical de borde liso sobre ramas caídas en selvas húmedas neotropicales.",
+      "safety_note": "De interés ecológico y ornamental; no se recomienda su consumo."
     },
     {
       "id": "clathrus_archeri",
@@ -190,8 +190,8 @@
       "toxicity_level": "INEDIBLE_CAUTION",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 426,
-      "colombia_notes": "Very frequent in Andean cloud forests, gardens, and pine/eucalyptus litter in Colombia.",
-      "safety_note": "Foul-smelling stinkhorn; inedible."
+      "colombia_notes": "Muy frecuente en bosques de niebla andinos, jardines y hojarasca de pino o eucalipto en Colombia.",
+      "safety_note": "Hongo de olor fétido que atrae insectos; no comestible."
     },
     {
       "id": "phallus_indusiatus",
@@ -200,8 +200,8 @@
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 108,
-      "colombia_notes": "Iconic veiled stinkhorn common in humid tropical forests and bamboo groves in Colombia.",
-      "safety_note": "Do not consume wild stinkhorns due to decay bacteria and look-alikes."
+      "colombia_notes": "Hongo icónico con velo blanco reticulado en bosques húmedos tropicales y guaduales de Colombia.",
+      "safety_note": "No consumir ejemplares silvestres por descomposición bacteriana rápida y posibles confusiones."
     },
     {
       "id": "calostoma_cinnabarinum",
@@ -210,8 +210,8 @@
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 168,
-      "colombia_notes": "Mycorrhizal with Andean oak (Quercus humboldtii) on mossy trails in Colombia.",
-      "safety_note": "Inedible ecological indicator of oak forests."
+      "colombia_notes": "Asociado a senderos musgosos en bosques andinos de roble (Quercus humboldtii) en Colombia.",
+      "safety_note": "Indicador ecológico de robledales; no comestible."
     },
     {
       "id": "coprinellus_disseminatus",
@@ -220,8 +220,8 @@
       "toxicity_level": "INEDIBLE_CAUTION",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 278,
-      "colombia_notes": "Dense troops of tiny fragile caps on decaying stumps across urban and rural Colombia.",
-      "safety_note": "Too small and fragile for food; inedible."
+      "colombia_notes": "Forma colonias densas de sombrerillos frágiles sobre tocones húmedos en zonas urbanas y rurales.",
+      "safety_note": "Demasiado pequeño y frágil para consumo; no comestible."
     },
     {
       "id": "schizophyllum_commune",
@@ -230,8 +230,8 @@
       "toxicity_level": "INEDIBLE_CAUTION",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 250,
-      "colombia_notes": "Widespread saprotrophic wood-decay fungus across tropical and Andean departments.",
-      "safety_note": "Tough leathery texture; documented opportunistic pathogen in immunocompromised hosts."
+      "colombia_notes": "Hongo saprófito descomponedor de madera muy extendido en departamentos tropicales y andinos.",
+      "safety_note": "Textura coriácea dura; reportado como patógeno oportunista ocasional en personas inmunocomprometidas."
     },
     {
       "id": "ganoderma_applanatum",
@@ -240,18 +240,18 @@
       "toxicity_level": "INEDIBLE_WOODY",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 68,
-      "colombia_notes": "Perennial bracket fungus growing on living or dead hardwood trunks.",
-      "safety_note": "Woody fruiting body; inedible directly. Agroforestry decay indicator."
+      "colombia_notes": "Hongo repisa perenne sobre troncos vivos o muertos de árboles latifoliados.",
+      "safety_note": "Cuerpo fructífero leñoso; no comestible directamente. Indicador agroforestal de pudrición."
     },
     {
       "id": "pycnoporus_sanguineus",
       "scientific_name": "Pycnoporus sanguineus",
-      "common_names_co": ["Oreja roja", "Poliporo escarlata"],
+      "common_names_co": ["Oreja roja", "Políporo escarlata"],
       "toxicity_level": "INEDIBLE_WOODY",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 32,
-      "colombia_notes": "Bright orange-red polypore found on sun-exposed dead wood across warm/temperate Colombia.",
-      "safety_note": "Leathery/woody polypore studied for laccase enzymes; not culinary."
+      "colombia_notes": "Políporo rojo-anaranjado brillante sobre madera muerta expuesta al sol en climas cálidos y templados.",
+      "safety_note": "Políporo leñoso estudiado por sus enzimas lacasas; sin uso culinario."
     },
     {
       "id": "trametes_versicolor",
@@ -260,28 +260,28 @@
       "toxicity_level": "INEDIBLE_WOODY",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 20,
-      "colombia_notes": "Fan-shaped concentric-zone polypore on fallen hardwood logs in Andean cloud forests.",
-      "safety_note": "Woody texture; confused visually with Stereum look-alikes."
+      "colombia_notes": "Políporo en abanico con bandas concéntricas sobre troncos caídos en bosques de niebla andinos.",
+      "safety_note": "Textura coriácea/leñosa; suele confundirse visualmente con especies de Stereum."
     },
     {
       "id": "cerrena_hydnoides",
       "scientific_name": "Cerrena hydnoides",
-      "common_names_co": ["Poliporo peludo negro"],
+      "common_names_co": ["Políporo peludo negro"],
       "toxicity_level": "INEDIBLE_WOODY",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 136,
-      "colombia_notes": "Hairy dark-brown bracket polypore very common on dead wood in warm Colombian lowlands.",
-      "safety_note": "Woody saprotrophic polypore; inedible."
+      "colombia_notes": "Políporo repisa oscuro y velloso muy común sobre madera muerta en tierras bajas cálidas de Colombia.",
+      "safety_note": "Políporo leñoso descomponedor de madera; no comestible."
     },
     {
       "id": "favolus_tenuiculus",
       "scientific_name": "Favolus tenuiculus",
-      "common_names_co": ["Poliporo hexagonal blanco"],
+      "common_names_co": ["Políporo hexagonal blanco"],
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 91,
-      "colombia_notes": "Translucent cream-white polypore with hexagonal pores on fallen branches in Neotropical forests.",
-      "safety_note": "Wood-decay fungus; not recommended for consumption."
+      "colombia_notes": "Políporo blanco crema translúcido con poros hexagonales en ramas caídas de bosques neotropicales.",
+      "safety_note": "Hongo descomponedor de madera; no recomendado para consumo."
     }
   ]
 }

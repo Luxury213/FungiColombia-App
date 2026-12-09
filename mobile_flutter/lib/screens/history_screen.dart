@@ -12,11 +12,13 @@ class HistoryScreen extends StatefulWidget {
     required this.historyDb,
     required this.contributionConsent,
     required this.onConsentChanged,
+    this.historyVersion = 0,
   });
 
   final LocalHistoryDb historyDb;
   final bool contributionConsent;
   final ValueChanged<bool> onConsentChanged;
+  final int historyVersion;
 
   @override
   State<HistoryScreen> createState() => _HistoryScreenState();
@@ -30,6 +32,45 @@ class _HistoryScreenState extends State<HistoryScreen> {
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void didUpdateWidget(covariant HistoryScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.historyVersion != widget.historyVersion) {
+      _load();
+    }
+  }
+
+  Future<void> _deleteObservation(FieldObservation obs) async {
+    final obsId = obs.id;
+    if (obsId == null) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Eliminar observación'),
+        content: Text(
+          '¿Deseas eliminar "${obs.effectiveSpeciesLabel}" de tu bitácora local?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Eliminar'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await widget.historyDb.deleteById(obsId);
+    final imgFile = File(obs.imagePath);
+    if (imgFile.existsSync()) {
+      await imgFile.delete();
+    }
+    await _load();
   }
 
   Future<void> _load() async {
@@ -172,12 +213,24 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             '${obs.contributionConsent ? " · Dataset (${obs.syncStatus})" : ""}'
                             '${obs.notes.isNotEmpty ? "\n${obs.notes}" : ""}',
                           ),
-                          trailing: obs.biosecurityAlert
-                              ? Icon(
-                                  Icons.warning_rounded,
-                                  color: Colors.red.shade700,
-                                )
-                              : null,
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (obs.biosecurityAlert)
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 4),
+                                  child: Icon(
+                                    Icons.warning_rounded,
+                                    color: Colors.red.shade700,
+                                  ),
+                                ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline),
+                                tooltip: 'Eliminar',
+                                onPressed: () => _deleteObservation(obs),
+                              ),
+                            ],
+                          ),
                         ),
                       );
                     },

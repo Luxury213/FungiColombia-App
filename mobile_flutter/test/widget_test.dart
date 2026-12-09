@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:fungi_colombia_app/models/field_observation.dart';
 import 'package:fungi_colombia_app/models/fungi_species.dart';
 import 'package:fungi_colombia_app/services/biosecurity_evaluator.dart';
@@ -14,6 +15,10 @@ void main() {
     final repo = CatalogRepository()..loadFromJsonString(jsonText);
 
     expect(repo.species.length, 28);
+    for (final sp in repo.species) {
+      expect(sp.colombiaNotes.trim(), isNotEmpty);
+      expect(sp.safetyNote.trim(), isNotEmpty);
+    }
     final amanita = repo.findByScientificName('Amanita muscaria');
     expect(amanita, isNotNull);
     expect(amanita!.biosecurityAlert, isTrue);
@@ -134,5 +139,33 @@ void main() {
     } finally {
       tmpDir.deleteSync(recursive: true);
     }
+  });
+
+  test('ClassifierService.preprocessBytes handles CenterCrop and [0..1] vs ImageNet scaling', () {
+    final sample = img.Image(width: 400, height: 200);
+    img.fill(sample, color: img.ColorRgb8(255, 128, 0));
+    final pngBytes = img.encodePng(sample);
+
+    final yoloTensor = ClassifierService.preprocessBytes(
+      imageBytes: pngBytes,
+      width: 224,
+      height: 224,
+      mean: [0.0, 0.0, 0.0],
+      std: [1.0, 1.0, 1.0],
+    );
+    expect(yoloTensor.length, 3 * 224 * 224);
+    expect(yoloTensor.first, closeTo(1.0, 1e-4));
+    expect(yoloTensor[224 * 224], closeTo(128.0 / 255.0, 1e-2));
+    expect(yoloTensor[2 * 224 * 224], closeTo(0.0, 1e-4));
+
+    final pvtTensor = ClassifierService.preprocessBytes(
+      imageBytes: pngBytes,
+      width: 224,
+      height: 224,
+      mean: [0.485, 0.456, 0.406],
+      std: [0.229, 0.224, 0.225],
+    );
+    expect(pvtTensor.length, 3 * 224 * 224);
+    expect(pvtTensor.last, lessThan(0.0));
   });
 }
