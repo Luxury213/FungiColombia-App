@@ -87,6 +87,7 @@ def main() -> None:
     parser.add_argument("--catalog", type=Path, default=Path("mobile_flutter/assets/data/especies_colombia.json"))
     parser.add_argument("--img-size", type=int, default=224)
     parser.add_argument("--open-set-threshold", type=float, default=0.65)
+    parser.add_argument("--quantize-int8", action="store_true", help="Also emit an INT8 dynamically quantized ONNX model.")
     parser.add_argument("--output", type=Path, default=Path("mobile_flutter/assets/models/fungicolombia.onnx"))
     args = parser.parse_args()
 
@@ -98,8 +99,23 @@ def main() -> None:
     else:
         export_timm_or_torch(args.arch, args.checkpoint, len(labels), args.img_size, args.output)
 
+    final_model_path = args.output
+    if args.quantize_int8:
+        from onnxruntime.quantization import QuantType, quantize_dynamic
+
+        int8_path = args.output.with_name(f"{args.output.stem}_int8.onnx")
+        quantize_dynamic(
+            model_input=str(args.output),
+            model_output=str(int8_path),
+            weight_type=QuantType.QUInt8,
+        )
+        final_model_path = int8_path
+        fp32_mb = args.output.stat().st_size / (1024 * 1024)
+        int8_mb = int8_path.stat().st_size / (1024 * 1024)
+        print(f"Quantized INT8 ONNX saved to {int8_path} ({fp32_mb:.2f} MB -> {int8_mb:.2f} MB)")
+
     cfg = {
-        "model_file": args.output.name,
+        "model_file": final_model_path.name,
         "backend": args.backend,
         "arch": args.arch,
         "input_size": [args.img_size, args.img_size],
