@@ -108,11 +108,12 @@ class ClassifierService {
       throw const FormatException('No se pudo decodificar la imagen seleccionada.');
     }
 
-    final cropSize = math.min(decoded.width, decoded.height);
-    final offsetX = (decoded.width - cropSize) ~/ 2;
-    final offsetY = (decoded.height - cropSize) ~/ 2;
+    final oriented = img.bakeOrientation(decoded);
+    final cropSize = math.min(oriented.width, oriented.height);
+    final offsetX = (oriented.width - cropSize) ~/ 2;
+    final offsetY = (oriented.height - cropSize) ~/ 2;
     final cropped = img.copyCrop(
-      decoded,
+      oriented,
       x: offsetX,
       y: offsetY,
       width: cropSize,
@@ -123,7 +124,9 @@ class ClassifierService {
       cropped,
       width: width,
       height: height,
-      interpolation: img.Interpolation.linear,
+      interpolation: cropSize > width
+          ? img.Interpolation.average
+          : img.Interpolation.linear,
     );
 
     final planeSize = width * height;
