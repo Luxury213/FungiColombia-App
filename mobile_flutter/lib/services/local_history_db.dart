@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:path/path.dart' as p;
-import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import '../models/field_observation.dart';
 
 class LocalHistoryDb {
@@ -15,6 +15,10 @@ class LocalHistoryDb {
 
   Future<Database> _getDb() async {
     if (_db != null) return _db!;
+    if (Platform.isWindows || Platform.isLinux) {
+      sqfliteFfiInit();
+      databaseFactory = databaseFactoryFfi;
+    }
     final dbDir = await getDatabasesPath();
     final path = p.join(dbDir, _dbName);
     _db = await openDatabase(
