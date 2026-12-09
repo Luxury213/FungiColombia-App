@@ -1,0 +1,95 @@
+{
+  "catalog_version": "0.1.0-plan-b-starter",
+  "region": "Colombia (GBIF country=CO verified occurrences + Global/Neotropical training pool)",
+  "disclaimer": "Educational and screening support only. Visual classification never confirms edibility.",
+  "species": [
+    {
+      "id": "amanita_muscaria",
+      "scientific_name": "Amanita muscaria",
+      "common_names_co": ["Matamoscas", "Amanita de las moscas"],
+      "toxicity_level": "TOXIC",
+      "biosecurity_alert": true,
+      "gbif_co_still_image_count": 1221,
+      "overlap_with_fungitastic_15": true,
+      "colombia_notes": "Introduced mycorrhizal fungus associated with pine/oak plantations in Cundinamarca, Boyaca, and Antioquia.",
+      "safety_note": "Contains ibotenic acid and muscimol. Strictly non-edible; neurotoxic."
+    },
+    {
+      "id": "chlorophyllum_molybdites",
+      "scientific_name": "Chlorophyllum molybdites",
+      "common_names_co": ["Falsa parasol", "Sombrilla de espora verde"],
+      "toxicity_level": "TOXIC",
+      "biosecurity_alert": true,
+      "gbif_co_still_image_count": 37,
+      "overlap_with_fungitastic_15": false,
+      "colombia_notes": "Common in urban lawns, pastures, and warm/temperate valleys across Colombia after rain.",
+      "safety_note": "Leading cause of mushroom gastrointestinal poisoning in lawns; produces greenish spore print."
+    },
+    {
+      "id": "schizophyllum_commune",
+      "scientific_name": "Schizophyllum commune",
+      "common_names_co": ["Hongo hendido", "Orejita de palo blanca"],
+      "toxicity_level": "INEDIBLE_CAUTION",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 250,
+      "overlap_with_fungitastic_15": false,
+      "colombia_notes": "Widespread saprotrophic wood-decay fungus across tropical and Andean departments.",
+      "safety_note": "Tough leathery texture; documented opportunistic pathogen in immunocompromised hosts."
+    },
+    {
+      "id": "cookeina_speciosa",
+      "scientific_name": "Cookeina speciosa",
+      "common_names_co": ["Copita tropical", "Hongo copa rosado"],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 94,
+      "overlap_with_fungitastic_15": false,
+      "colombia_notes": "Saprotrophic cup fungus frequent on decaying branches in humid Neotropical forests.",
+      "safety_note": "Ornamental/ecological interest; not recommended for consumption."
+    },
+    {
+      "id": "ganoderma_applanatum",
+      "scientific_name": "Ganoderma applanatum",
+      "common_names_co": ["Yesquero aplanado", "Hongo repisa"],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 68,
+      "overlap_with_fungitastic_15": false,
+      "colombia_notes": "Perennial bracket fungus growing on living or dead hardwood trunks.",
+      "safety_note": "Woody fruiting body; inedible directly. Agroforestry decay indicator."
+    },
+    {
+      "id": "pycnoporus_sanguineus",
+      "scientific_name": "Pycnoporus sanguineus",
+      "common_names_co": ["Oreja roja", "Poliporo escarlata"],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 32,
+      "overlap_with_fungitastic_15": false,
+      "colombia_notes": "Distinctive bright orange-red polypore found on sun-exposed dead wood across warm/temperate Colombia.",
+      "safety_note": "Leathery/woody polypore studied for laccase enzymes; not culinary."
+    },
+    {
+      "id": "trametes_versicolor",
+      "scientific_name": "Trametes versicolor",
+      "common_names_co": ["Cola de pavo"],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 20,
+      "overlap_with_fungitastic_15": false,
+      "colombia_notes": "Fan-shaped concentric-zone polypore on fallen hardwood logs in Andean cloud forests.",
+      "safety_note": "Woody texture; confused visually with Stereum look-alikes."
+    },
+    {
+      "id": "pleurotus_ostreatus",
+      "scientific_name": "Pleurotus ostreatus",
+      "common_names_co": ["Orellana", "Hongo ostra"],
+      "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 10,
+      "overlap_with_fungitastic_15": false,
+      "colombia_notes": "Both wild observations and major cultivated commercial agro-mushroom in Colombia.",
+      "safety_note": "Wild specimens still require expert verification against toxic gilled wood-inhabiting look-alikes."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Datasets and raw images (root only, keep mobile_flutter/assets/data/)
+/data/
+/dataset/
+*.tar
+*.zip
+
+# Model binaries
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.keras
+*.h5
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Flutter / Dart / Android / iOS build artifacts
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/android/.gradle/
+**/ios/Pods/
+
+# OS
+.DS_Store
+Thumbs.db
