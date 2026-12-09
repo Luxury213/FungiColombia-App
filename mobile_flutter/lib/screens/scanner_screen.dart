@@ -19,11 +19,13 @@ class ScannerScreen extends StatefulWidget {
     required this.catalog,
     required this.classifier,
     required this.historyDb,
+    required this.contributionConsent,
   });
 
   final CatalogRepository catalog;
   final ClassifierService classifier;
   final LocalHistoryDb historyDb;
+  final bool contributionConsent;
 
   @override
   State<ScannerScreen> createState() => _ScannerScreenState();
@@ -35,6 +37,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
   String? _selectedPath;
   PredictionResult? _result;
   String? _error;
+  String? _confirmedLabel;
   bool _running = false;
   bool _saved = false;
 
@@ -80,6 +83,9 @@ class _ScannerScreenState extends State<ScannerScreen> {
       if (!mounted) return;
       setState(() {
         _result = prediction;
+        _confirmedLabel = prediction.isUnknownOpenSet
+            ? 'Fuera de catálogo'
+            : prediction.topCandidate?.scientificName;
         _running = false;
       });
     } catch (e) {
@@ -114,15 +120,19 @@ class _ScannerScreenState extends State<ScannerScreen> {
     } catch (_) {}
 
     final top = res.topCandidate;
+    final consent = widget.contributionConsent;
     await widget.historyDb.insert(
       FieldObservation(
         createdAtIso: DateTime.now().toIso8601String(),
         imagePath: savedFile.path,
         predictedSpecies: top?.scientificName ?? 'Desconocida',
+        confirmedSpecies: _confirmedLabel,
         confidence: res.maxProbability,
         isUnknown: res.isUnknownOpenSet,
         biosecurityAlert: res.hasBiosecurityAlert,
         notes: _selectedPath != null ? 'Captura móvil offline' : '',
+        contributionConsent: consent,
+        syncStatus: consent ? 'pending_upload' : 'local_only',
         latitude: lat,
         longitude: lon,
       ),
@@ -131,7 +141,13 @@ class _ScannerScreenState extends State<ScannerScreen> {
     if (!mounted) return;
     setState(() => _saved = true);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Hallazgo guardado en bitácora local.')),
+      SnackBar(
+        content: Text(
+          consent
+              ? 'Hallazgo guardado y marcado para dataset de entrenamiento.'
+              : 'Hallazgo guardado solo en tu dispositivo.',
+        ),
+      ),
     );
   }
 
@@ -353,6 +369,31 @@ class _ScannerScreenState extends State<ScannerScreen> {
                   ),
                 ],
                 const SizedBox(height: 6),
+                DropdownButtonFormField<String>(
+                  initialValue: _confirmedLabel,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Confirmar o corregir especie (para bitácora / v2)',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  items: [
+                    const DropdownMenuItem(
+                      value: 'Fuera de catálogo',
+                      child: Text('Fuera de catálogo / Desconocida'),
+                    ),
+                    ...widget.catalog.species.map(
+                      (sp) => DropdownMenuItem(
+                        value: sp.scientificName,
+                        child: Text(sp.scientificName),
+                      ),
+                    ),
+                  ],
+                  onChanged: _saved
+                      ? null
+                      : (val) => setState(() => _confirmedLabel = val),
+                ),
+                const SizedBox(height: 10),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(

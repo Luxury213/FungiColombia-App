@@ -45,6 +45,7 @@ class _HomeShellState extends State<_HomeShell> {
 
   int _tabIndex = 0;
   bool _loading = true;
+  bool _contributionConsent = false;
 
   @override
   void initState() {
@@ -55,8 +56,48 @@ class _HomeShellState extends State<_HomeShell> {
   Future<void> _bootstrap() async {
     await _catalog.loadFromAsset();
     await _classifier.initialize();
+    final savedConsent = await _historyDb.getContributionConsent();
     if (!mounted) return;
-    setState(() => _loading = false);
+    setState(() {
+      _contributionConsent = savedConsent ?? false;
+      _loading = false;
+    });
+    if (savedConsent == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _showInitialConsentDialog();
+      });
+    }
+  }
+
+  Future<void> _showInitialConsentDialog() async {
+    final accepted = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Contribuir a la Ciencia Ciudadana'),
+        content: const Text(
+          'FungiColombia funciona 100% offline.\n\n'
+          '¿Deseas permitir que las fotos que guardes en tu Bitácora (sin datos personales) se preparen para entrenar y mejorar futuras versiones del modelo colombiano cuando decidas exportarlas?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Solo en mi dispositivo'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Aceptar y contribuir'),
+          ),
+        ],
+      ),
+    );
+    await _updateConsent(accepted ?? false);
+  }
+
+  Future<void> _updateConsent(bool allow) async {
+    await _historyDb.setContributionConsent(allow);
+    if (!mounted) return;
+    setState(() => _contributionConsent = allow);
   }
 
   @override
@@ -81,9 +122,14 @@ class _HomeShellState extends State<_HomeShell> {
                   catalog: _catalog,
                   classifier: _classifier,
                   historyDb: _historyDb,
+                  contributionConsent: _contributionConsent,
                 ),
                 CatalogScreen(catalog: _catalog),
-                HistoryScreen(historyDb: _historyDb),
+                HistoryScreen(
+                  historyDb: _historyDb,
+                  contributionConsent: _contributionConsent,
+                  onConsentChanged: _updateConsent,
+                ),
               ],
             ),
       bottomNavigationBar: NavigationBar(

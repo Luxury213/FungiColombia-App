@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fungi_colombia_app/models/field_observation.dart';
 import 'package:fungi_colombia_app/models/fungi_species.dart';
@@ -92,5 +93,46 @@ void main() {
     ]);
     expect(csv, contains('Amanita muscaria'));
     expect(csv, contains('Pino en Boyaca'));
+  });
+
+  test('LocalHistoryDb.buildTrainingDatasetZipBytes packages consented photos', () {
+    final tmpDir = Directory.systemTemp.createTempSync('fungi_zip_test_');
+    try {
+      final imgFile = File('${tmpDir.path}/obs_1.jpg')..writeAsBytesSync([1, 2, 3, 4]);
+      final zipBytes = LocalHistoryDb.buildTrainingDatasetZipBytes([
+        FieldObservation(
+          id: 1,
+          createdAtIso: '2026-12-09T17:30:00',
+          imagePath: imgFile.path,
+          predictedSpecies: 'Pleurotus ostreatus',
+          confirmedSpecies: 'Pleurotus ostreatus',
+          confidence: 0.91,
+          isUnknown: false,
+          biosecurityAlert: false,
+          notes: 'Finca',
+          contributionConsent: true,
+          syncStatus: 'pending_upload',
+        ),
+        FieldObservation(
+          id: 2,
+          createdAtIso: '2026-12-09T17:31:00',
+          imagePath: imgFile.path,
+          predictedSpecies: 'Amanita muscaria',
+          confidence: 0.88,
+          isUnknown: false,
+          biosecurityAlert: true,
+          notes: 'Privada',
+          contributionConsent: false,
+        ),
+      ]);
+
+      final decoded = ZipDecoder().decodeBytes(zipBytes);
+      final names = decoded.map((f) => f.name).toList();
+      expect(names, contains('manifest.csv'));
+      expect(names, contains('images/pleurotus_ostreatus/obs_1.jpg'));
+      expect(names, isNot(contains('images/amanita_muscaria/obs_1.jpg')));
+    } finally {
+      tmpDir.deleteSync(recursive: true);
+    }
   });
 }

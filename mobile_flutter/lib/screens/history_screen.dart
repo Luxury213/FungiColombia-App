@@ -1,13 +1,22 @@
 import 'dart:io';
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../models/field_observation.dart';
 import '../services/local_history_db.dart';
 
 class HistoryScreen extends StatefulWidget {
-  const HistoryScreen({super.key, required this.historyDb});
+  const HistoryScreen({
+    super.key,
+    required this.historyDb,
+    required this.contributionConsent,
+    required this.onConsentChanged,
+  });
 
   final LocalHistoryDb historyDb;
+  final bool contributionConsent;
+  final ValueChanged<bool> onConsentChanged;
 
   @override
   State<HistoryScreen> createState() => _HistoryScreenState();
@@ -40,30 +49,79 @@ class _HistoryScreenState extends State<HistoryScreen> {
     );
   }
 
+  Future<void> _exportDatasetZip() async {
+    final consented = _items.where((o) => o.contributionConsent).toList();
+    if (consented.isEmpty) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No hay fotos marcadas con consentimiento todavía.'),
+        ),
+      );
+      return;
+    }
+
+    final zipBytes = LocalHistoryDb.buildTrainingDatasetZipBytes(_items);
+    final tempDir = await getTemporaryDirectory();
+    final zipFile = File(p.join(tempDir.path, 'fungicolombia_contrib_dataset.zip'));
+    await zipFile.writeAsBytes(zipBytes);
+
+    final ids = consented.map((e) => e.id).whereType<int>().toList();
+    await widget.historyDb.markAsExported(ids);
+    await _load();
+
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(zipFile.path)],
+        subject: 'Dataset FungiColombia (${consented.length} fotos)',
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_loading) {
       return const Center(child: CircularProgressIndicator());
     }
 
+    final consentedCount = _items.where((o) => o.contributionConsent).length;
+
     return Column(
       children: [
+        SwitchListTile(
+          value: widget.contributionConsent,
+          onChanged: widget.onConsentChanged,
+          title: const Text('Contribuir fotos anónimas para IA v2'),
+          subtitle: Text(
+            widget.contributionConsent
+                ? 'Activado: tus hallazgos guardados se incluyen al exportar el dataset.'
+                : 'Desactivado: tus fotos permanecen solo privadas en este dispositivo.',
+            style: const TextStyle(fontSize: 12),
+          ),
+        ),
+        const Divider(height: 1),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
           child: Row(
             children: [
               Expanded(
                 child: Text(
-                  'Registros locales (${_items.length})',
+                  'Registros (${_items.length})',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                 ),
               ),
-              FilledButton.tonalIcon(
+              OutlinedButton.icon(
                 onPressed: _items.isEmpty ? null : _exportCsv,
-                icon: const Icon(Icons.ios_share),
-                label: const Text('Exportar CSV'),
+                icon: const Icon(Icons.table_view, size: 18),
+                label: const Text('CSV'),
+              ),
+              const SizedBox(width: 8),
+              FilledButton.tonalIcon(
+                onPressed: consentedCount == 0 ? null : _exportDatasetZip,
+                icon: const Icon(Icons.archive_outlined, size: 18),
+                label: Text('Dataset ($consentedCount)'),
               ),
             ],
           ),
@@ -106,13 +164,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   ),
                           ),
                           title: Text(
-                            obs.isUnknown
-                                ? 'Especie desconocida (${obs.predictedSpecies})'
-                                : obs.predictedSpecies,
+                            obs.effectiveSpeciesLabel,
                             style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                           subtitle: Text(
                             'Confianza: ${(obs.confidence * 100).toStringAsFixed(1)}% · ${obs.createdAtIso.split("T").first}'
+                            '${obs.contributionConsent ? " · Dataset (${obs.syncStatus})" : ""}'
                             '${obs.notes.isNotEmpty ? "\n${obs.notes}" : ""}',
                           ),
                           trailing: obs.biosecurityAlert
