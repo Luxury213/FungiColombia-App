@@ -1,0 +1,51 @@
+{
+  "model_file": "fungicolombia.onnx",
+  "backend": "yolov8_cls",
+  "arch": "yolov8s-cls",
+  "input_size": [
+    224,
+    224
+  ],
+  "crop_mode": "center_crop",
+  "mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "open_set_confidence_threshold": 0.65,
+  "labels": [
+    "Amanita brunneolocularis",
+    "Amanita flavoconia",
+    "Amanita muscaria",
+    "Auricularia delicata",
+    "Calostoma cinnabarinum",
+    "Cerrena hydnoides",
+    "Chlorophyllum molybdites",
+    "Clathrus archeri",
+    "Cookeina speciosa",
+    "Cookeina tricholoma",
+    "Coprinellus disseminatus",
+    "Coprinus comatus",
+    "Favolus tenuiculus",
+    "Ganoderma applanatum",
+    "Lactarius indigo",
+    "Macrocybe titans",
+    "Macrolepiota colombiana",
+    "Panaeolus antillarum",
+    "Panaeolus cyanescens",
+    "Phallus indusiatus",
+    "Pleurotus ostreatus",
+    "Psilocybe caerulescens",
+    "Psilocybe cubensis",
+    "Psilocybe zapotecorum",
+    "Pycnoporus sanguineus",
+    "Schizophyllum commune",
+    "Trametes versicolor",
+    "Tremella fuciformis"
+  ]
+}
