@@ -7,8 +7,8 @@ Offline Flutter mobile application and ML transfer-learning pipeline adapting th
 ## Why Plan B (GBIF Colombia + Global/LatAm Pool)
 Direct deployment of the FungiTastic 15-class European models in Colombia fails for local biodiversity: across GBIF (`country=CO`, `mediaType=StillImage`), only *Amanita muscaria* (1,221 observations) has substantial Colombian coverage among the original 15 FungiTastic species. Plan B solves this by:
 1. Reusing trained FungiTastic weights (`YOLOv8s-Cls` 92.01% Test Acc / 5.1M params, `MobileNetV2` 89.47% / 2.2M params, `PVT v2 B2` 94.38% Biosecurity Recall) as transfer-learning backbones.
-2. Building a regional dataset from GBIF (`Global/Neotropical pool` for training + `country=CO` holdout observations for local validation) starting with 8 verified Colombian species (`mobile_flutter/assets/data/especies_colombia.json`), including toxic look-alikes (*Chlorophyllum molybdites*, *Amanita muscaria*) and cultivated/agro species (*Pleurotus ostreatus*, *Pycnoporus sanguineus*, *Ganoderma applanatum*).
-3. Exporting the fine-tuned model to **ONNX** with an **Open-Set rejection gate** for offline Flutter mobile inference.
+2. Building a regional dataset from GBIF (`Global/Neotropical pool` for training + `country=CO` holdout observations for local validation) covering **28 curated Colombian macrofungi species** (`mobile_flutter/assets/data/especies_colombia.json`), including toxic/psychoactive biosecurity alerts (*Amanita muscaria*, *Chlorophyllum molybdites*, *Amanita flavoconia*, *Psilocybe cubensis*), agro/edible species (*Pleurotus ostreatus*, *Lactarius indigo*, *Coprinus comatus*, *Tremella fuciformis*), and native/polypore species (*Macrolepiota colombiana*, *Cookeina tricholoma*, *Schizophyllum commune*, *Ganoderma applanatum*).
+3. Training & comparing **`PVT v2 B2`** (#1 Biosecurity SOTA) and **`YOLOv8s-Cls`** (#1 Edge candidate) in Google Colab Pro via [`ml_pipeline/Colab_Train_PlanB_FungiColombia.ipynb`](ml_pipeline/Colab_Train_PlanB_FungiColombia.ipynb), then exporting to **ONNX** with an **Open-Set rejection gate** for offline Flutter mobile inference.
 
 ---
 
