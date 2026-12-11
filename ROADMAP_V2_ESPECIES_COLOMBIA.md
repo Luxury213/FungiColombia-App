@@ -1,8 +1,10 @@
 # Roadmap v2 — Próximas Especies Comunes en Colombia y Mejoras Técnicas
 
-## 1. Especies Candidatas de Colombia para Ampliar en v2 (de 28 -> 50+ clases)
+## 1. Especies Candidatas de Colombia para Ampliar en v2 (de 28 -> 51 clases)
 
-Las siguientes especies provienen directamente del conteo verificado en **GBIF Colombia (`country=CO`, `mediaType=StillImage`)** que quedaron fuera de la v1 (excluyendo líquenes), más especies agroindustriales muy frecuentes en el país:
+> **Estado actual (11 de diciembre de 2026):** Catálogo ampliado de **51 especies** listo en [`ml_pipeline/especies_colombia_v2_51.json`](ml_pipeline/especies_colombia_v2_51.json) y cuaderno de entrenamiento rápido listo en [`ml_pipeline/Colab_Train_v2_51_FungiColombia.ipynb`](ml_pipeline/Colab_Train_v2_51_FungiColombia.ipynb) (entrena **YOLOv8s-Cls** reutilizando el caché de Drive con `--only-missing` y pre-redimensionado `--max-side 512`).
+
+Las siguientes 23 especies nuevas (sumadas a las 28 de v1) provienen directamente del conteo verificado en **GBIF Colombia (`country=CO`, `mediaType=StillImage`)** más especies clave de pinares, materas, bioseguridad y agroindustria en Colombia:
 
 ### A. Macrohongos frecuentes verificados en GBIF Colombia (`country=CO`)
 | Especie científica | Fotos en CO (GBIF) | Fotos Globales (GBIF) | Grupo / Interés en Colombia |
@@ -23,18 +25,20 @@ Las siguientes especies provienen directamente del conteo verificado en **GBIF C
 | *Aseroe rubra* | 46 | 7,534 | Hongo estrella rojo (pariente de *Clathrus*) en jardines/bosques |
 | *Leucocoprinus cretaceus* | 43 | 1,555 | Hongo blanco escamoso frecuente en sustratos ricos/compost |
 
-### B. Especies de agroindustria, mercado y fincas colombianas a sumar
-- ***Agaricus bisporus*** (Champiñón común — consumo masivo en Colombia).
-- ***Lentinula edodes*** (Shiitake — cultivo comercial en expansión en Cundinamarca y Antioquia).
-- ***Trametes villosa*** y ***Stereum ostrea*** (políporos/corticioides muy frecuentes en fincas, útiles además para evitar falsos positivos con *Trametes versicolor*).
-- ***Cyathus striatus*** / ***Cyathus stercoreus*** ("niditos de pájaro", muy fotografiados en potreros y jardines).
-- **Clase negativa explícita (`OOD / No_Hongo`):** fotos reales de suelo, hojas, corteza y pasto recolectadas con el botón de contribución para calibrar el umbral Open-Set.
+### B. Especies de pinares, materas, bioseguridad y agroindustria sumadas en v2
+- ***Suillus luteus*** (CO=34 — Hongo de pino muy abundante en pinares de Boyacá, Cundinamarca, Antioquia y Valle).
+- ***Leucocoprinus birnbaumii*** (CO=42 — Hongo amarillo de matera muy frecuente en hogares; **alerta de bioseguridad** por toxicidad gastrointestinal).
+- ***Amanita phalloides*** (Oronja verde / Cicuta verde — especie mortal de alta prioridad toxicológica; **alerta de bioseguridad**).
+- ***Agaricus bisporus*** (CO=8 — Champiñón común de consumo masivo en Colombia).
+- ***Lentinula edodes*** (CO=6 — Shiitake de cultivo comercial en expansión en Colombia).
+- ***Trametes villosa*** (CO=21) y ***Stereum ostrea*** (CO=13) (políporos/corticioides muy frecuentes en fincas, útiles además para evitar falsos positivos con *Trametes versicolor*).
+- ***Cyathus striatus*** (CO=33 — "nidito de pájaro", muy fotografiado en potreros y jardines).
 
 ---
 
 ## 2. Mejoras Técnicas Planeadas para v2
-1. **Aceleración de entrenamiento en Colab Pro (de ~2 h a ~8 min):** pre-redimensionar las fotos descargadas de GBIF/iNaturalist a máximo `512 px` una sola vez y entrenar con FP16 (`AMP`).
-2. **Calibración empírica del umbral Open-Set (`tau`):** evaluar sobre fotos reales de objetos/plantas/hojarasca para fijar `tau` óptimo (probablemente entre `0.75` y `0.85`).
-3. **Pulido visual (UI/UX):** miniaturas de referencia offline para cada especie en la Guía, ícono propio de la app y consejos visuales de captura (sombrero + láminas + base).
+1. **[LISTO en v2] Aceleración de entrenamiento en Colab Pro:** descarga incremental `--only-missing`, pre-redimensionado a `512 px` (`--max-side 512`), copia paralela al SSD NVMe local `/content/dataset_colombia_51c` y `amp=True` en `YOLOv8s-Cls`.
+2. **Calibración empírica del umbral Open-Set (`tau`):** evaluar sobre fotos reales de objetos/plantas/hojarasca recolectadas con el pipeline colaborativo para fijar `tau` óptimo (probablemente entre `0.75` y `0.85`).
+3. **Pulido visual (UI/UX):** miniaturas de referencia offline para cada especie en la Guía.
 4. **Compilación para iPhone (iOS):** agregar workflow en GitHub Actions (`macos-latest`) para generar `.ipa` sin firma instalable vía Sideloadly/AltStore (o firma Apple Developer).
-5. **Sincronización opcional en la nube (Supabase):** subir en lote las fotos del Dataset ZIP cuando haya Wi-Fi con cola de validación humana antes de reentrenar.
+5. **[COMPLETADO] Sincronización automática en la nube (Supabase):** subida automática en segundo plano mediante `connectivity_plus` hacia `fungi-colombia` (`public.contributions` + bucket privado `fungi-contributions` con RLS).

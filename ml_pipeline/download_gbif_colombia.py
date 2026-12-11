@@ -10,11 +10,14 @@ import argparse
 import csv
 import json
 import time
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
 import requests
+from PIL import Image, ImageOps
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
@@ -176,8 +179,8 @@ def fetch_inat_occurrences(
     return records
 
 
-def download_image(url: str, dest: Path) -> bool:
-    """Download a single image if missing and valid."""
+def download_image(url: str, dest: Path, max_side: int = 0) -> bool:
+    """Download a single image if missing and valid, optionally downscaling long edge to max_side."""
     if dest.exists() and dest.stat().st_size > 1024:
         return True
     try:
@@ -191,9 +194,18 @@ def download_image(url: str, dest: Path) -> bool:
         if "image" not in content_type and not url.lower().endswith((".jpg", ".jpeg", ".png")):
             return False
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(r.content)
+        if max_side > 0:
+            with Image.open(BytesIO(r.content)) as raw:
+                im = ImageOps.exif_transpose(raw).convert("RGB")
+                if max(im.size) > max_side:
+                    im.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+                im.save(dest, format="JPEG", quality=90, optimize=True)
+        else:
+            dest.write_bytes(r.content)
         return dest.stat().st_size > 1024
     except Exception:
+        if dest.exists() and dest.stat().st_size <= 1024:
+            dest.unlink(missing_ok=True)
         return False
 
 
@@ -214,11 +226,24 @@ def main() -> None:
     parser.add_argument("--max-per-species", type=int, default=600)
     parser.add_argument("--country-priority", type=str, default="CO")
     parser.add_argument("--workers", type=int, default=10, help="Parallel image download workers.")
+    parser.add_argument("--max-side", type=int, default=0, help="If > 0, resize downloaded images so max(w,h) <= max-side.")
+    parser.add_argument("--only-missing", action="store_true", help="Reuse existing species in manifest.csv and only fetch missing species.")
     parser.add_argument("--metadata-only", action="store_true", help="Write manifest without downloading JPGs.")
     args = parser.parse_args()
 
     catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
     species_list = catalog.get("species", [])
+
+    existing_by_species: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    manifest_path = args.output_dir / "manifest.csv"
+    if args.only_missing and manifest_path.exists():
+        with manifest_path.open("r", newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                local_file = args.output_dir / row.get("local_path", "")
+                if local_file.exists() and local_file.stat().st_size > 1024:
+                    existing_by_species[row["species_id"]].append(row)
+
+    reuse_threshold = min(300, int(0.6 * args.max_per_species))
 
     session = requests.Session()
     retry = Retry(
@@ -233,12 +258,18 @@ def main() -> None:
     session.mount("http://", adapter)
     session.headers.update({"User-Agent": "FungiColombia-App/0.2 (academic-research)"})
 
+    reused_rows: list[dict[str, Any]] = []
     pending_rows: list[dict[str, Any]] = []
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     for entry in species_list:
         sci_name = entry["scientific_name"]
         slug = entry["id"]
+        if args.only_missing and len(existing_by_species.get(slug, [])) >= reuse_threshold:
+            kept = existing_by_species[slug][: args.max_per_species]
+            reused_rows.extend(kept)
+            print(f"[{sci_name}] REUSED existing cache ({len(kept)} images on disk)")
+            continue
         taxon_key = resolve_taxon_key(session, sci_name)
 
         co_records: list[dict[str, Any]] = []
@@ -309,14 +340,19 @@ def main() -> None:
                 }
             )
 
-    manifest_rows: list[dict[str, Any]] = []
+    manifest_rows: list[dict[str, Any]] = list(reused_rows)
     if args.metadata_only:
-        manifest_rows = pending_rows
-    else:
-        print(f"Downloading {len(pending_rows)} images with {args.workers} workers...")
+        manifest_rows.extend(pending_rows)
+    elif pending_rows:
+        print(f"Downloading {len(pending_rows)} images with {args.workers} workers (max_side={args.max_side})...")
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             future_map = {
-                pool.submit(download_image, row["image_url"], args.output_dir / row["local_path"]): row
+                pool.submit(
+                    download_image,
+                    row["image_url"],
+                    args.output_dir / row["local_path"],
+                    args.max_side,
+                ): row
                 for row in pending_rows
             }
             done_count = 0
@@ -325,9 +361,8 @@ def main() -> None:
                 if fut.result():
                     manifest_rows.append(future_map[fut])
                 if done_count % 500 == 0:
-                    print(f"  Progress: {done_count}/{len(pending_rows)} checked | {len(manifest_rows)} saved")
+                    print(f"  Progress: {done_count}/{len(pending_rows)} checked | {len(manifest_rows) - len(reused_rows)} new saved")
 
-    manifest_path = args.output_dir / "manifest.csv"
     fieldnames = [
         "species_id",
         "scientific_name",
