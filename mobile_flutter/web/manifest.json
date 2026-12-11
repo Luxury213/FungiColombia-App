@@ -1,11 +1,11 @@
 {
-    "name": "fungi_colombia_app",
-    "short_name": "fungi_colombia_app",
+    "name": "FungiColombia",
+    "short_name": "FungiColombia",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F7F5ED",
+    "theme_color": "#163E32",
+    "description": "Tu guía micológica colombiana de campo.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

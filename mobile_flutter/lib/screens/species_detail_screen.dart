@@ -1,133 +1,149 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/fungi_species.dart';
+import '../theme/app_theme.dart';
+import '../widgets/field_components.dart';
 
 class SpeciesDetailScreen extends StatelessWidget {
   const SpeciesDetailScreen({super.key, required this.species});
-
   final FungiSpecies species;
 
-  Color _badgeColor(BuildContext context) {
-    if (species.biosecurityAlert) return Colors.red.shade700;
-    if (species.isEdibleConfirm) return Colors.teal.shade700;
-    return Colors.amber.shade800;
-  }
-
   @override
-  Widget build(BuildContext context) {
-    final badgeColor = _badgeColor(context);
-
-    return Scaffold(
-      appBar: AppBar(title: Text(species.scientificName)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Ficha de especie')),
+    body: FieldPage(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: badgeColor.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: badgeColor.withValues(alpha: 0.4)),
+              color: AppTheme.forest,
+              borderRadius: BorderRadius.circular(22),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Chip(
-                  backgroundColor: badgeColor,
-                  label: Text(
-                    species.riskBadgeLabel,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+                const Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'FUNGI / COLOMBIA',
+                        style: TextStyle(
+                          color: AppTheme.white,
+                          fontSize: 11,
+                          letterSpacing: 2,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
-                  ),
+                    FungiMark(size: 44, color: AppTheme.ochre),
+                  ],
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 28),
                 Text(
                   species.scientificName,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontStyle: FontStyle.italic,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: AppTheme.white,
+                    fontStyle: FontStyle.italic,
+                  ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 10),
                 Text(
-                  'Nombres en Colombia: ${species.commonNamesCo.join(", ")}',
-                  style: Theme.of(context).textTheme.titleMedium,
+                  species.commonNamesCo.join(' · '),
+                  style: const TextStyle(color: AppTheme.white, fontSize: 16),
+                ),
+                const SizedBox(height: 24),
+                FieldBadge(
+                  label: species.riskBadgeLabel,
+                  danger: species.biosecurityAlert,
+                  icon: species.biosecurityAlert
+                      ? Icons.warning_amber_rounded
+                      : Icons.info_outline,
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          _InfoCard(
-            icon: Icons.warning_amber_rounded,
-            title: 'Nota de Bioseguridad',
-            body: species.safetyNote,
-            accentColor: species.biosecurityAlert ? Colors.red.shade700 : null,
+          const SizedBox(height: 20),
+          FieldNotice(
+            title: species.biosecurityAlert
+                ? 'Alerta de bioseguridad · No consumir'
+                : 'Observa con precaución',
+            message: species.safetyNote,
+            danger: species.biosecurityAlert,
+            icon: Icons.health_and_safety_outlined,
+          ),
+          const SizedBox(height: 24),
+          Text(
+            'En territorio colombiano',
+            style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 12),
-          _InfoCard(
-            icon: Icons.forest_outlined,
-            title: 'Hábitat y presencia en Colombia',
-            body:
-                '${species.colombiaNotes}\n\nRegistros fotográficos verificados en Colombia (GBIF): ${species.gbifCoStillImageCount}.',
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.forest_outlined, color: AppTheme.forest),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Hábitat y presencia',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    species.colombiaNotes,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                    child: Divider(height: 1),
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${species.gbifCoStillImageCount}',
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(color: AppTheme.forest),
+                      ),
+                      const SizedBox(width: 14),
+                      const Expanded(
+                        child: Text(
+                          'registros fotográficos en Colombia\nFuente: GBIF',
+                          style: TextStyle(color: AppTheme.muted, height: 1.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Text(
-              'Advertencia: Esta ficha es educativa y de tamizaje. Ninguna herramienta automática confirma comestibilidad de hongos silvestres.',
-              style: TextStyle(fontSize: 12, color: Colors.black87),
-            ),
+          const SizedBox(height: 24),
+          const FieldNotice(
+            title: 'Una guía para aprender',
+            message: 'Esta ficha es educativa y de tamizaje. La identificación visual no confirma comestibilidad. Consulta a una persona experta antes de cualquier uso.',
+            icon: Icons.menu_book_outlined,
+          ),
+          const SizedBox(height: 20),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back_rounded),
+            label: const Text('Volver a explorar'),
           ),
         ],
       ),
-    );
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({
-    required this.icon,
-    required this.title,
-    required this.body,
-    this.accentColor,
-  });
-
-  final IconData icon;
-  final String title;
-  final String body;
-  final Color? accentColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(icon, color: accentColor ?? Theme.of(context).primaryColor),
-                const SizedBox(width: 8),
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: accentColor,
-                      ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(body, style: const TextStyle(height: 1.4)),
-          ],
-        ),
-      ),
-    );
-  }
+    ),
+  );
 }

@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'screens/catalog_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/scanner_screen.dart';
 import 'services/catalog_repository.dart';
 import 'services/classifier_service.dart';
 import 'services/local_history_db.dart';
+import 'theme/app_theme.dart';
+import 'widgets/field_components.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,13 +22,10 @@ class FungiColombiaApp extends StatelessWidget {
     return MaterialApp(
       title: 'FungiColombia',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1B5E20),
-          brightness: Brightness.light,
-        ),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light,
+      locale: const Locale('es', 'CO'),
+      supportedLocales: const [Locale('es', 'CO')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: const _HomeShell(),
     );
   }
@@ -47,6 +47,7 @@ class _HomeShellState extends State<_HomeShell> {
   int _historyVersion = 0;
   bool _loading = true;
   bool _contributionConsent = false;
+  String? _loadError;
 
   @override
   void initState() {
@@ -55,17 +56,30 @@ class _HomeShellState extends State<_HomeShell> {
   }
 
   Future<void> _bootstrap() async {
-    await _catalog.loadFromAsset();
-    await _classifier.initialize();
-    final savedConsent = await _historyDb.getContributionConsent();
-    if (!mounted) return;
     setState(() {
-      _contributionConsent = savedConsent ?? false;
-      _loading = false;
+      _loading = true;
+      _loadError = null;
     });
-    if (savedConsent == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _showInitialConsentDialog();
+    try {
+      await _catalog.loadFromAsset();
+      await _classifier.initialize();
+      final savedConsent = await _historyDb.getContributionConsent();
+      if (!mounted) return;
+      setState(() {
+        _contributionConsent = savedConsent ?? false;
+        _loading = false;
+      });
+      if (savedConsent == null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _showInitialConsentDialog();
+        });
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _loadError =
+            'No pudimos abrir la guía o la bitácora local. Intenta de nuevo.';
       });
     }
   }
@@ -75,10 +89,11 @@ class _HomeShellState extends State<_HomeShell> {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        title: const Text('Contribuir a la Ciencia Ciudadana'),
+        icon: const Icon(Icons.eco_outlined, color: AppTheme.forest),
+        title: const Text('Tu exploración puede aportar'),
         content: const Text(
-          'FungiColombia funciona 100% offline.\n\n'
-          '¿Deseas permitir que las fotos que guardes en tu Bitácora (sin datos personales) se preparen para entrenar y mejorar futuras versiones del modelo colombiano cuando decidas exportarlas?',
+          'FungiColombia funciona sin internet. Puedes permitir que tus próximos hallazgos se incluyan en una exportación para mejorar el modelo colombiano.\n\n'
+          'No se envían automáticamente. El archivo puede incluir fotos y ubicación disponible. Puedes cambiar esta opción en la bitácora.',
         ),
         actions: [
           TextButton(
@@ -87,7 +102,7 @@ class _HomeShellState extends State<_HomeShell> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Aceptar y contribuir'),
+            child: const Text('Quiero contribuir'),
           ),
         ],
       ),
@@ -96,9 +111,18 @@ class _HomeShellState extends State<_HomeShell> {
   }
 
   Future<void> _updateConsent(bool allow) async {
-    await _historyDb.setContributionConsent(allow);
-    if (!mounted) return;
-    setState(() => _contributionConsent = allow);
+    try {
+      await _historyDb.setContributionConsent(allow);
+      if (!mounted) return;
+      setState(() => _contributionConsent = allow);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No se pudo guardar tu preferencia. Intenta de nuevo.'),
+        ),
+      );
+    }
   }
 
   @override
@@ -111,11 +135,58 @@ class _HomeShellState extends State<_HomeShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('FungiColombia · Offline'),
-        centerTitle: false,
+        title: Row(
+          children: [
+            const FungiMark(size: 34),
+            const SizedBox(width: 8),
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'FungiColombia',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: AppTheme.forest,
+                    fontSize: 20,
+                    letterSpacing: -0.6,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 16),
+            child: Tooltip(
+              message: 'Guía y análisis sin internet',
+              child: FieldBadge(label: 'Offline', icon: Icons.wifi_off_rounded),
+            ),
+          ),
+        ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  FungiMark(size: 64),
+                  SizedBox(height: 24),
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text('Abriendo tu guía de campo…'),
+                ],
+              ),
+            )
+          : _loadError != null
+          ? FieldEmpty(
+              title: 'La guía no pudo abrirse',
+              message: _loadError!,
+              action: FilledButton(
+                onPressed: _bootstrap,
+                child: const Text('Reintentar'),
+              ),
+            )
           : IndexedStack(
               index: _tabIndex,
               children: [
@@ -133,29 +204,35 @@ class _HomeShellState extends State<_HomeShell> {
                   contributionConsent: _contributionConsent,
                   onConsentChanged: _updateConsent,
                   historyVersion: _historyVersion,
+                  onExplore: () => setState(() => _tabIndex = 0),
                 ),
               ],
             ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tabIndex,
-        onDestinationSelected: (idx) => setState(() => _tabIndex = idx),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.document_scanner_outlined),
-            selectedIcon: Icon(Icons.document_scanner),
-            label: 'Escáner',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
-            label: 'Guía (28)',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history),
-            label: 'Bitácora',
-          ),
-        ],
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: AppTheme.line)),
+        ),
+        child: NavigationBar(
+          selectedIndex: _tabIndex,
+          onDestinationSelected: (idx) => setState(() => _tabIndex = idx),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.document_scanner_outlined),
+              selectedIcon: Icon(Icons.document_scanner),
+              label: 'Escáner',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.menu_book_outlined),
+              selectedIcon: Icon(Icons.menu_book),
+              label: 'Guía de campo',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.history_outlined),
+              selectedIcon: Icon(Icons.history),
+              label: 'Bitácora',
+            ),
+          ],
+        ),
       ),
     );
   }

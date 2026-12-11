@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="100" viewBox="0 0 520 100">
+  <title>FungiColombia</title>
+  <g fill="#163E32">
+    <path d="M16 49C19 6 81 6 84 49Q50 60 16 49Z"/>
+    <path d="M43 61H57L60 84Q50 89 40 84Z"/>
+  </g>
+  <text x="110" y="66" fill="#163E32" font-family="Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-2">FungiColombia</text>
+</svg>
