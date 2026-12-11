@@ -50,3 +50,53 @@ Las primeras **23 especies** nuevas (sumadas a las 28 de v1 -> **51 especies**, 
 3. **Pulido visual (UI/UX):** miniaturas de referencia offline para cada especie en la Guía.
 4. **[COMPLETADO en v1.0.0] Compilación para iPhone (iOS):** workflow en GitHub Actions (`macos-latest`) generando `FungiColombia-iOS-unsigned.ipa` conectada a Supabase para instalar con Sideloadly/AltStore.
 5. **[COMPLETADO] Sincronización automática en la nube (Supabase):** subida automática en segundo plano mediante `connectivity_plus` hacia `fungi-colombia` (`public.contributions` + bucket privado `fungi-contributions` con RLS).
+
+---
+
+## 3. Arquitectura Futura en Servidor Oracle Cloud Always Free (v3)
+
+Recursos disponibles en **Oracle Cloud Always Free** (Ampere ARM hasta 2 OCPUs / 12 GB RAM —o 4 OCPUs / 24 GB en cuentas previas—, más **200 GB** de almacenamiento total y 2 micro VMs AMD):
+
+1. **Almacenamiento permanente + Panel privado de curación micológica:**
+   - Reemplazar o respaldar los límites del plan Free de Supabase (`1 GB` storage y pausa tras 7 días inactivo) con un backend propio en **FastAPI + PostgreSQL + Caddy/Nginx (HTTPS gratis)** usando los `200 GB` de disco.
+   - Panel web privado para revisar aportes de usuarios en 1 clic (`aprobar` / `corregir especie` / `rechazar`) antes de exportar a Colab Pro para v3.
+2. **Alojamiento HTTPS de Política de Privacidad y Landing Page:**
+   - Página pública con SSL obligatorio para la ficha de Google Play Store, enlaces de descarga y explicación del proyecto.
+3. **"Segunda opinión en la nube" (opcional cuando haya señal):**
+   - Mantener la app 100% offline con `YOLOv8s-Cls` (`19.7 MB`), pero ofrecer un botón opcional *"Consultar modelo experto en la nube"* cuando haya internet (especialmente ante resultados *Fuera de catálogo*) corriendo **`PVT v2 B2`** en la VM ARM de Oracle.
+4. **Mapa público de avistamientos en Colombia:**
+   - Visualización en la web de registros aprobados y anonimizados por departamento.
+
+---
+
+## 4. Checklist para Publicar en Google Play Store (2026)
+
+1. **Cuenta Google Play Console personal ($25 USD pago único):** verificación de identidad + verificación en dispositivo Android físico.
+2. **Prueba cerrada obligatoria:** pista de **Closed Testing** con **mínimo 12 testers** inscritos de forma continua durante **14 días consecutivos** (*Internal Testing* no cuenta) antes de solicitar acceso a Producción.
+3. **App Bundle firmado (`.aab`):** compilar con `flutter build appbundle --release` firmado con *Upload Key* propia, apuntando a **Android 16 (API 36)** o superior.
+4. **Cumplimiento legal y *Data Safety*:**
+   - URL pública HTTPS de Política de Privacidad (alojable en Oracle Cloud).
+   - Declaración de cámara, galería, GPS opcional y subida automática voluntaria (sin cuentas ni datos personales).
+   - Aviso explícito de uso educativo/tamizaje y no confirmación de comestibilidad.
+5. **Activos de ficha:** ícono `512×512`, *Feature Graphic* `1024×500`, 2–4 capturas reales y clasificación IARC.
+
+---
+
+## 5. Borrador Base para LinkedIn (Publicar tras capturas del lunes)
+
+> Pasé varios meses trabajando en un proyecto universitario de Visión por Computadora sobre clasificación de hongos (*FungiTastic*) y sentía que dejar los modelos solo en notebooks de Google Colab era desperdiciar la parte más útil.
+>
+> El problema práctico es claro: los datasets académicos suelen venir de Europa o Norteamérica y no representan bien la micobiota colombiana, y en muchas veredas o fincas del país simplemente no hay buena conexión a internet.
+>
+> Así nació **FungiColombia** (v2.0.0), una app móvil en Flutter hecha para campo:
+> - Corre **100% offline** en Android usando `YOLOv8s-Cls` exportado a ONNX (`19.7 MB`), entrenado sobre imágenes de GBIF e iNaturalist priorizando registros de Colombia.
+> - Cubre **66 especies frecuentes** en el país (alcanzando **84.87% Top-1** y **96.80% Top-5** sobre 5,717 fotos de prueba).
+> - Incluye un filtro **Open-Set** (para decir *"Fuera de catálogo"* en vez de adivinar cuando la confianza es baja) y una **alerta de bioseguridad** prioritaria si detecta especies tóxicas o psicoactivas en el Top-3 (**95.57% recall** de alerta en pruebas).
+> - Funciona con una bitácora local en SQLite: si la persona acepta contribuir al proyecto, cuando vuelva a tener conexión las fotos se sincronizan automáticamente en segundo plano para construir un dataset colombiano curado y entrenar futuras versiones.
+>
+> Todo el código, el pipeline de entrenamiento en Colab y el APK están en GitHub:
+> https://github.com/Luxury213/FungiColombia-App
+>
+> Aclaración clave: es una herramienta educativa y de tamizaje visual; ninguna app reemplaza a un experto ni confirma si un hongo silvestre es comestible.
+>
+> #DeepLearning #ComputerVision #Flutter #ONNX #Colombia #OpenSource #CienciaCiudadana
