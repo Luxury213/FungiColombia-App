@@ -24,6 +24,12 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>FungiColombia usa la cámara para fotografiar hongos e identificarlos sin conexión a internet.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>FungiColombia accede a tu galería para analizar fotografías de hongos ya capturadas.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>FungiColombia guarda opcionalmente la ubicación GPS aproximada del hallazgo en tu bitácora local.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

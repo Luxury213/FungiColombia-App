@@ -1,0 +1,94 @@
+name: Build iOS IPA
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to fetch .onnx weights from (leave empty for latest release)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    name: Build Unsigned iOS IPA
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve target release tag and download ONNX model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            TAG="${{ github.event.release.tag_name }}"
+          elif [ -n "${{ inputs.release_tag }}" ]; then
+            TAG="${{ inputs.release_tag }}"
+          else
+            TAG="$(gh release list --limit 1 --json tagName --jq '.[0].tagName')"
+          fi
+          if [ -z "$TAG" ]; then
+            echo "No release tag found to download ONNX model from."
+            exit 1
+          fi
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+          mkdir -p mobile_flutter/assets/models
+          gh release download "$TAG" --pattern "*.onnx" --dir mobile_flutter/assets/models --clobber
+          ONNX_FOUND="$(find mobile_flutter/assets/models -maxdepth 1 -name '*.onnx' | head -n 1)"
+          if [ -z "$ONNX_FOUND" ]; then
+            echo "No .onnx asset found in release $TAG"
+            exit 1
+          fi
+          if [ "$ONNX_FOUND" != "mobile_flutter/assets/models/fungicolombia.onnx" ]; then
+            mv "$ONNX_FOUND" mobile_flutter/assets/models/fungicolombia.onnx
+          fi
+          ls -lh mobile_flutter/assets/models
+
+      - name: Install dependencies, analyze and test
+        working-directory: mobile_flutter
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Prepare iOS Podfile and build unsigned Runner.app
+        working-directory: mobile_flutter
+        run: |
+          flutter build ios --config-only --release --no-codesign
+          if [ -f ios/Podfile ]; then
+            sed -i '' "s/^# platform :ios, .*/platform :ios, '15.0'/" ios/Podfile || true
+          fi
+          flutter build ios --release --no-codesign \
+            --dart-define="SUPABASE_URL=${{ secrets.SUPABASE_URL }}" \
+            --dart-define="SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}"
+
+      - name: Package unsigned IPA for Sideloadly / AltStore
+        working-directory: mobile_flutter
+        run: |
+          mkdir -p build/ios/ipa/Payload
+          cp -r build/ios/iphoneos/Runner.app build/ios/ipa/Payload/
+          (cd build/ios/ipa && zip -r -9 ../FungiColombia-iOS-unsigned.ipa Payload)
+          ls -lh build/ios/FungiColombia-iOS-unsigned.ipa
+
+      - name: Upload IPA workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FungiColombia-iOS-unsigned-ipa
+          path: mobile_flutter/build/ios/FungiColombia-iOS-unsigned.ipa
+
+      - name: Attach IPA to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$RELEASE_TAG" mobile_flutter/build/ios/FungiColombia-iOS-unsigned.ipa --clobber
