@@ -5,7 +5,7 @@ Todos los cambios notables de **FungiColombia** se documentan en este archivo si
 ## [Unreleased]
 
 ### Added
-- Pipeline de entrenamiento **v2** para ampliar la cobertura de 28 → 51 especies frecuentes en Colombia (`ml_pipeline/especies_colombia_v2_51.json`, `ml_pipeline/Colab_Train_v2_51_FungiColombia.ipynb`, descarga incremental `--only-missing` y `--max-side 512`).
+- Pipeline de entrenamiento **v2** ampliado de 28 → 51 → **66 especies frecuentes en Colombia** (`ml_pipeline/especies_colombia_v2_66.json`, `ml_pipeline/Colab_Train_v2_66_FungiColombia.ipynb`, reutilizando el caché existente en Drive con `--only-missing` y `--max-side 512`).
 
 ## [1.0.0] - 2026-12-11
 

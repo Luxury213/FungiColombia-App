@@ -1,10 +1,10 @@
 # Roadmap v2 — Próximas Especies Comunes en Colombia y Mejoras Técnicas
 
-## 1. Especies Candidatas de Colombia para Ampliar en v2 (de 28 -> 51 clases)
+## 1. Especies Candidatas de Colombia para Ampliar en v2 (de 28 -> 66 clases)
 
-> **Estado actual (11 de diciembre de 2026):** Catálogo ampliado de **51 especies** listo en [`ml_pipeline/especies_colombia_v2_51.json`](ml_pipeline/especies_colombia_v2_51.json) y cuaderno de entrenamiento rápido listo en [`ml_pipeline/Colab_Train_v2_51_FungiColombia.ipynb`](ml_pipeline/Colab_Train_v2_51_FungiColombia.ipynb) (entrena **YOLOv8s-Cls** reutilizando el caché de Drive con `--only-missing` y pre-redimensionado `--max-side 512`).
+> **Estado actual (11 de diciembre de 2026):** Catálogo ampliado de **66 especies** listo en [`ml_pipeline/especies_colombia_v2_66.json`](ml_pipeline/especies_colombia_v2_66.json) y cuaderno de entrenamiento rápido listo en [`ml_pipeline/Colab_Train_v2_66_FungiColombia.ipynb`](ml_pipeline/Colab_Train_v2_66_FungiColombia.ipynb) (entrena **YOLOv8s-Cls** reutilizando el caché de 51 especies ya guardado en Drive con `--only-missing` y `--max-side 512`).
 
-Las siguientes 23 especies nuevas (sumadas a las 28 de v1) provienen directamente del conteo verificado en **GBIF Colombia (`country=CO`, `mediaType=StillImage`)** más especies clave de pinares, materas, bioseguridad y agroindustria en Colombia:
+Las primeras **23 especies** nuevas (sumadas a las 28 de v1 -> **51 especies**, ya entrenadas con `88.58%` Top-1 y `96.09%` Recall Bioseguridad Top-3) y las **15 especies adicionales** (-> **66 especies**) provienen directamente del conteo verificado en **GBIF Colombia (`country=CO`, `mediaType=StillImage`)**:
 
 ### A. Macrohongos frecuentes verificados en GBIF Colombia (`country=CO`)
 | Especie científica | Fotos en CO (GBIF) | Fotos Globales (GBIF) | Grupo / Interés en Colombia |
@@ -34,11 +34,19 @@ Las siguientes 23 especies nuevas (sumadas a las 28 de v1) provienen directament
 - ***Trametes villosa*** (CO=21) y ***Stereum ostrea*** (CO=13) (políporos/corticioides muy frecuentes en fincas, útiles además para evitar falsos positivos con *Trametes versicolor*).
 - ***Cyathus striatus*** (CO=33 — "nidito de pájaro", muy fotografiado en potreros y jardines).
 
+### C. 15 macrohongos frecuentes adicionales en GBIF Colombia (`51 -> 66` clases)
+- ***Morchella gracilis*** (CO=185 — Colmenilla andina; tóxica cruda, requiere cocción).
+- ***Leratiomyces ceres*** (CO=176 — Cabeza roja de mantillo, muy abundante en parques urbanos).
+- ***Tremella mesenterica*** (CO=43 — Mantequilla de bruja).
+- ***Lycoperdon perlatum*** (CO=42 — Pedo de lobo).
+- ***Panaeolus papilionaceus*** (CO=41 — Hongo campana de potrero).
+- ***Laccaria laccata*** (CO=40), ***Cubamyces menziesii*** (CO=40), ***Xeromphalina tenuipes*** (CO=38), ***Panellus pusillus*** (CO=37), ***Auricularia fuscosuccinea*** (CO=34), ***Cordyceps tenuipes*** (CO=33), ***Marasmius berteroi*** (CO=33), ***Stereum hirsutum*** (CO=32), ***Amanita xylinivolva*** (CO=31 — **alerta de bioseguridad**) y ***Trogia cantharelloides*** (CO=31).
+
 ---
 
 ## 2. Mejoras Técnicas Planeadas para v2
-1. **[LISTO en v2] Aceleración de entrenamiento en Colab Pro:** descarga incremental `--only-missing`, pre-redimensionado a `512 px` (`--max-side 512`), copia paralela al SSD NVMe local `/content/dataset_colombia_51c` y `amp=True` en `YOLOv8s-Cls`.
+1. **[LISTO en v2] Aceleración de entrenamiento en Colab Pro:** descarga incremental `--only-missing`, pre-redimensionado a `512 px` (`--max-side 512`), copia paralela al SSD NVMe local `/content/dataset_colombia_66c` y `amp=True` en `YOLOv8s-Cls`.
 2. **Calibración empírica del umbral Open-Set (`tau`):** evaluar sobre fotos reales de objetos/plantas/hojarasca recolectadas con el pipeline colaborativo para fijar `tau` óptimo (probablemente entre `0.75` y `0.85`).
 3. **Pulido visual (UI/UX):** miniaturas de referencia offline para cada especie en la Guía.
-4. **Compilación para iPhone (iOS):** agregar workflow en GitHub Actions (`macos-latest`) para generar `.ipa` sin firma instalable vía Sideloadly/AltStore (o firma Apple Developer).
+4. **[COMPLETADO en v1.0.0] Compilación para iPhone (iOS):** workflow en GitHub Actions (`macos-latest`) generando `FungiColombia-iOS-unsigned.ipa` conectada a Supabase para instalar con Sideloadly/AltStore.
 5. **[COMPLETADO] Sincronización automática en la nube (Supabase):** subida automática en segundo plano mediante `connectivity_plus` hacia `fungi-colombia` (`public.contributions` + bucket privado `fungi-contributions` con RLS).
