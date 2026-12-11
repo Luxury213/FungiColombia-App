@@ -111,7 +111,6 @@ class DatasetSyncService {
                   'apikey': supabaseAnonKey,
                   'Authorization': 'Bearer $supabaseAnonKey',
                   'Content-Type': 'image/jpeg',
-                  'x-upsert': 'true',
                 },
                 body: bytes,
               )
