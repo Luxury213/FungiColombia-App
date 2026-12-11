@@ -21,8 +21,8 @@ Direct deployment of the FungiTastic 15-class European models in Colombia fails 
 
 1. Reusing trained FungiTastic weights ([Release `v1.0.0-weights`](https://github.com/Luxury213/FungiTastic-Biosecurity-Benchmark/releases/tag/v1.0.0-weights): `YOLOv8s_27150_best.pt`, `PVT_v2_B2_best.pt`) as transfer-learning backbones.
 2. Curating **16,573 licensed images** (`600/species` cap across 27 species, `373` for endemic *Macrolepiota colombiana*) from **GBIF + iNaturalist** covering **28 Colombian macrofungi species** (`v1.0.0`), prioritizing real `country=CO` samples in Val/Test.
-3. Training & comparing **`YOLOv8s-Cls`** (`92.6%` Val Top-1 / `99.3%` Top-5) and **`PVT v2 B2`** (`90.81%` peak Val Acc) in Google Colab Pro, then exporting to **ONNX** for offline mobile execution.
-4. Preparing **v2 (`51` species)** with [`ml_pipeline/especies_colombia_v2_51.json`](ml_pipeline/especies_colombia_v2_51.json) and [`ml_pipeline/Colab_Train_v2_51_FungiColombia.ipynb`](ml_pipeline/Colab_Train_v2_51_FungiColombia.ipynb).
+3. Training & comparing **`YOLOv8s-Cls`** (`92.6%` Val Top-1 in v1 `28` classes; **`84.87%` Test Top-1 / `96.80%` Top-5 / `95.57%` Top-3 Biosecurity Recall** across `5,717` test images in v2 **`66` classes**) in Google Colab Pro, then exporting to **ONNX** for offline mobile execution.
+4. Incremental v2 catalog & training notebooks: [`ml_pipeline/especies_colombia_v2_66.json`](ml_pipeline/especies_colombia_v2_66.json) and [`ml_pipeline/Colab_Train_v2_66_FungiColombia.ipynb`](ml_pipeline/Colab_Train_v2_66_FungiColombia.ipynb).
 
 ---
 
@@ -52,16 +52,17 @@ FungiColombia-App/
 │   └── supabase_schema.sql                        # contributions table + private bucket + anon RLS
 ├── ml_pipeline/
 │   ├── Colab_Train_PlanB_FungiColombia.ipynb      # v1 (28 species) Colab Pro training
-│   ├── Colab_Train_v2_51_FungiColombia.ipynb      # v2 (51 species) fast SSD Colab Pro training
+│   ├── Colab_Train_v2_51_FungiColombia.ipynb      # v2 intermediate (51 species) Colab Pro training
+│   ├── Colab_Train_v2_66_FungiColombia.ipynb      # v2.0.0 (66 species) fast SSD Colab Pro training
 │   ├── download_gbif_colombia.py                  # Incremental GBIF + iNaturalist downloader (--only-missing, --max-side)
-│   ├── especies_colombia_v2_51.json               # Expanded 51-species Colombian catalog for v2
+│   ├── especies_colombia_v2_66.json               # Expanded 66-species Colombian catalog
 │   ├── export_edge_model.py                       # ONNX (opset 17) + INT8 + ordered labels config
 │   ├── sync_supabase_dataset.py                   # Downloads review_status=approved contributions for Colab
 │   └── requirements.txt
 ├── mobile_flutter/
 │   ├── pubspec.yaml
 │   ├── assets/
-│   │   ├── data/especies_colombia.json            # Active offline catalog (28 species in v1.0.0)
+│   │   ├── data/especies_colombia.json            # Active offline catalog (66 species in v2.0.0)
 │   │   └── models/                                # fungicolombia.onnx + fungicolombia_config.json
 │   ├── ios/Runner/Info.plist                      # iOS camera/gallery/location privacy descriptions
 │   ├── lib/

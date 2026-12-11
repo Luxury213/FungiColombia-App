@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,18 +12,32 @@ import 'package:fungi_colombia_app/services/dataset_sync_service.dart';
 import 'package:fungi_colombia_app/services/local_history_db.dart';
 
 void main() {
-  test('Catalog loads all 28 Colombian macrofungi species', () {
+  test('Catalog loads all 66 Colombian macrofungi species and model config matches', () {
     final jsonText = File('assets/data/especies_colombia.json').readAsStringSync();
     final repo = CatalogRepository()..loadFromJsonString(jsonText);
 
-    expect(repo.species.length, 28);
+    expect(repo.species.length, 66);
     for (final sp in repo.species) {
       expect(sp.colombiaNotes.trim(), isNotEmpty);
       expect(sp.safetyNote.trim(), isNotEmpty);
     }
-    final amanita = repo.findByScientificName('Amanita muscaria');
-    expect(amanita, isNotNull);
-    expect(amanita!.biosecurityAlert, isTrue);
+    for (final toxicName in [
+      'Amanita muscaria',
+      'Amanita phalloides',
+      'Leucocoprinus birnbaumii',
+      'Amanita xylinivolva',
+    ]) {
+      final sp = repo.findByScientificName(toxicName);
+      expect(sp, isNotNull, reason: 'Missing $toxicName');
+      expect(sp!.biosecurityAlert, isTrue, reason: 'Expected biosecurityAlert on $toxicName');
+    }
+
+    final cfg = jsonDecode(
+      File('assets/models/fungicolombia_config.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    expect(cfg['model_file'], 'fungicolombia.onnx');
+    final labels = (cfg['labels'] as List<dynamic>).cast<String>();
+    expect(labels.length, 66);
   });
 
   test('BiosecurityEvaluator triggers Open-Set unknown when maxProb < tau', () {

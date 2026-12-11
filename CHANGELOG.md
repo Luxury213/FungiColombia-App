@@ -4,8 +4,19 @@ Todos los cambios notables de **FungiColombia** se documentan en este archivo si
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-11
+
 ### Added
-- Pipeline de entrenamiento **v2** ampliado de 28 → 51 → **66 especies frecuentes en Colombia** (`ml_pipeline/especies_colombia_v2_66.json`, `ml_pipeline/Colab_Train_v2_66_FungiColombia.ipynb`, reutilizando el caché existente en Drive con `--only-missing` y `--max-side 512`).
+- **Modelo y Catálogo v2 de 66 Especies de Colombia (`YOLOv8s-Cls` ONNX, `19.7 MB`):**
+  - Cobertura ampliada de 28 → **66 especies frecuentes en Colombia**, sumando especies verificadas en GBIF Colombia (*Morchella gracilis*, *Leratiomyces ceres*, *Tremella mesenterica*, *Lycoperdon perlatum*, *Amanita xylinivolva*, *Suillus luteus*, *Leucocoprinus birnbaumii*, *Amanita phalloides*, *Agaricus bisporus*, *Lentinula edodes*, etc.).
+  - **12 especies críticas con `biosecurity_alert: true`**.
+  - Métricas reales evaluadas sobre `5,717` imágenes de Test (priorizando `country=CO`): **`84.87%` Top-1 Accuracy**, **`96.80%` Top-5 Accuracy**, **`84.78%` Macro-F1** y **`95.57%` Recall de Alerta Roja Top-3** (`>= 15%`).
+- **Pipeline Colab Pro optimizado:**
+  - `ml_pipeline/download_gbif_colombia.py`: caché incremental (`--only-missing`) y escalado en descarga (`--max-side 512`).
+  - `ml_pipeline/Colab_Train_v2_66_FungiColombia.ipynb`: copia segura al SSD NVMe local controlada contra fotos gigantes (`Image.MAX_IMAGE_PIXELS`).
+
+### Changed
+- `build-ios.yml` queda bajo ejecución manual (`workflow_dispatch`) para priorizar lanzamientos Android mientras se prueba en campo.
 
 ## [1.0.0] - 2026-12-11
 

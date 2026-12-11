@@ -1,12 +1,15 @@
 {
-  "catalog_version": "0.3.0-plan-b-28-species-es",
+  "catalog_version": "0.5.0-plan-b-66-species-es",
   "region": "Colombia (ocurrencias verificadas en GBIF country=CO + pool Global/Neotropical)",
   "disclaimer": "Uso educativo y de tamizaje únicamente. La clasificación visual nunca confirma comestibilidad.",
   "species": [
     {
       "id": "amanita_muscaria",
       "scientific_name": "Amanita muscaria",
-      "common_names_co": ["Matamoscas", "Amanita de las moscas"],
+      "common_names_co": [
+        "Matamoscas",
+        "Amanita de las moscas"
+      ],
       "toxicity_level": "TOXIC",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 1221,
@@ -16,7 +19,10 @@
     {
       "id": "chlorophyllum_molybdites",
       "scientific_name": "Chlorophyllum molybdites",
-      "common_names_co": ["Falsa parasol", "Sombrilla de espora verde"],
+      "common_names_co": [
+        "Falsa parasol",
+        "Sombrilla de espora verde"
+      ],
       "toxicity_level": "TOXIC",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 37,
@@ -26,7 +32,10 @@
     {
       "id": "amanita_flavoconia",
       "scientific_name": "Amanita flavoconia",
-      "common_names_co": ["Amanita amarilla", "Paraguas amarillo"],
+      "common_names_co": [
+        "Amanita amarilla",
+        "Paraguas amarillo"
+      ],
       "toxicity_level": "TOXIC",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 58,
@@ -36,7 +45,9 @@
     {
       "id": "amanita_brunneolocularis",
       "scientific_name": "Amanita brunneolocularis",
-      "common_names_co": ["Amanita andina de roble"],
+      "common_names_co": [
+        "Amanita andina de roble"
+      ],
       "toxicity_level": "TOXIC",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 59,
@@ -46,7 +57,10 @@
     {
       "id": "psilocybe_cubensis",
       "scientific_name": "Psilocybe cubensis",
-      "common_names_co": ["Hongo de estiércol", "San Isidro"],
+      "common_names_co": [
+        "Hongo de estiércol",
+        "San Isidro"
+      ],
       "toxicity_level": "PSYCHOACTIVE_TOXIC_CAUTION",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 434,
@@ -56,7 +70,10 @@
     {
       "id": "psilocybe_zapotecorum",
       "scientific_name": "Psilocybe zapotecorum",
-      "common_names_co": ["Derrumbe", "Psilocybe de barranco"],
+      "common_names_co": [
+        "Derrumbe",
+        "Psilocybe de barranco"
+      ],
       "toxicity_level": "PSYCHOACTIVE_TOXIC_CAUTION",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 317,
@@ -66,7 +83,9 @@
     {
       "id": "psilocybe_caerulescens",
       "scientific_name": "Psilocybe caerulescens",
-      "common_names_co": ["Derrumbe azul"],
+      "common_names_co": [
+        "Derrumbe azul"
+      ],
       "toxicity_level": "PSYCHOACTIVE_TOXIC_CAUTION",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 195,
@@ -76,7 +95,10 @@
     {
       "id": "panaeolus_cyanescens",
       "scientific_name": "Panaeolus cyanescens",
-      "common_names_co": ["Panaeolus azul", "Copelandia"],
+      "common_names_co": [
+        "Panaeolus azul",
+        "Copelandia"
+      ],
       "toxicity_level": "PSYCHOACTIVE_TOXIC_CAUTION",
       "biosecurity_alert": true,
       "gbif_co_still_image_count": 56,
@@ -86,7 +108,9 @@
     {
       "id": "panaeolus_antillarum",
       "scientific_name": "Panaeolus antillarum",
-      "common_names_co": ["Hongo blanco de potrero"],
+      "common_names_co": [
+        "Hongo blanco de potrero"
+      ],
       "toxicity_level": "INEDIBLE_CAUTION",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 124,
@@ -96,7 +120,9 @@
     {
       "id": "macrolepiota_colombiana",
       "scientific_name": "Macrolepiota colombiana",
-      "common_names_co": ["Parasol colombiana"],
+      "common_names_co": [
+        "Parasol colombiana"
+      ],
       "toxicity_level": "INEDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 120,
@@ -106,7 +132,10 @@
     {
       "id": "pleurotus_ostreatus",
       "scientific_name": "Pleurotus ostreatus",
-      "common_names_co": ["Orellana", "Hongo ostra"],
+      "common_names_co": [
+        "Orellana",
+        "Hongo ostra"
+      ],
       "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 10,
@@ -116,7 +145,10 @@
     {
       "id": "coprinus_comatus",
       "scientific_name": "Coprinus comatus",
-      "common_names_co": ["Barbuda", "Matacandil"],
+      "common_names_co": [
+        "Barbuda",
+        "Matacandil"
+      ],
       "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 152,
@@ -126,7 +158,10 @@
     {
       "id": "lactarius_indigo",
       "scientific_name": "Lactarius indigo",
-      "common_names_co": ["Hongo azul", "Níscalo azul"],
+      "common_names_co": [
+        "Hongo azul",
+        "Níscalo azul"
+      ],
       "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 80,
@@ -136,7 +171,10 @@
     {
       "id": "tremella_fuciformis",
       "scientific_name": "Tremella fuciformis",
-      "common_names_co": ["Oreja blanca", "Hongo nieve"],
+      "common_names_co": [
+        "Oreja blanca",
+        "Hongo nieve"
+      ],
       "toxicity_level": "EDIBLE_OR_MEDICINAL_CONFIRM",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 93,
@@ -146,7 +184,10 @@
     {
       "id": "auricularia_delicata",
       "scientific_name": "Auricularia delicata",
-      "common_names_co": ["Oreja de palo", "Oreja de Judas tropical"],
+      "common_names_co": [
+        "Oreja de palo",
+        "Oreja de Judas tropical"
+      ],
       "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 70,
@@ -156,7 +197,9 @@
     {
       "id": "macrocybe_titans",
       "scientific_name": "Macrocybe titans",
-      "common_names_co": ["Hongo gigante neotropical"],
+      "common_names_co": [
+        "Hongo gigante neotropical"
+      ],
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 84,
@@ -166,7 +209,10 @@
     {
       "id": "cookeina_tricholoma",
       "scientific_name": "Cookeina tricholoma",
-      "common_names_co": ["Copita peluda", "Hongo copa rojo"],
+      "common_names_co": [
+        "Copita peluda",
+        "Hongo copa rojo"
+      ],
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 183,
@@ -176,7 +222,10 @@
     {
       "id": "cookeina_speciosa",
       "scientific_name": "Cookeina speciosa",
-      "common_names_co": ["Copita tropical", "Hongo copa rosado"],
+      "common_names_co": [
+        "Copita tropical",
+        "Hongo copa rosado"
+      ],
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 94,
@@ -186,7 +235,10 @@
     {
       "id": "clathrus_archeri",
       "scientific_name": "Clathrus archeri",
-      "common_names_co": ["Dedos del diablo", "Hongo pulpo"],
+      "common_names_co": [
+        "Dedos del diablo",
+        "Hongo pulpo"
+      ],
       "toxicity_level": "INEDIBLE_CAUTION",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 426,
@@ -196,7 +248,10 @@
     {
       "id": "phallus_indusiatus",
       "scientific_name": "Phallus indusiatus",
-      "common_names_co": ["Dama del velo", "Hongo velo de novia"],
+      "common_names_co": [
+        "Dama del velo",
+        "Hongo velo de novia"
+      ],
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 108,
@@ -206,7 +261,10 @@
     {
       "id": "calostoma_cinnabarinum",
       "scientific_name": "Calostoma cinnabarinum",
-      "common_names_co": ["Boca roja", "Hongo gelatinoso rojo"],
+      "common_names_co": [
+        "Boca roja",
+        "Hongo gelatinoso rojo"
+      ],
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 168,
@@ -216,7 +274,9 @@
     {
       "id": "coprinellus_disseminatus",
       "scientific_name": "Coprinellus disseminatus",
-      "common_names_co": ["Sombrillita de madera"],
+      "common_names_co": [
+        "Sombrillita de madera"
+      ],
       "toxicity_level": "INEDIBLE_CAUTION",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 278,
@@ -226,7 +286,10 @@
     {
       "id": "schizophyllum_commune",
       "scientific_name": "Schizophyllum commune",
-      "common_names_co": ["Hongo hendido", "Orejita de palo blanca"],
+      "common_names_co": [
+        "Hongo hendido",
+        "Orejita de palo blanca"
+      ],
       "toxicity_level": "INEDIBLE_CAUTION",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 250,
@@ -236,7 +299,10 @@
     {
       "id": "ganoderma_applanatum",
       "scientific_name": "Ganoderma applanatum",
-      "common_names_co": ["Yesquero aplanado", "Hongo repisa"],
+      "common_names_co": [
+        "Yesquero aplanado",
+        "Hongo repisa"
+      ],
       "toxicity_level": "INEDIBLE_WOODY",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 68,
@@ -246,7 +312,10 @@
     {
       "id": "pycnoporus_sanguineus",
       "scientific_name": "Pycnoporus sanguineus",
-      "common_names_co": ["Oreja roja", "Políporo escarlata"],
+      "common_names_co": [
+        "Oreja roja",
+        "Políporo escarlata"
+      ],
       "toxicity_level": "INEDIBLE_WOODY",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 32,
@@ -256,7 +325,9 @@
     {
       "id": "trametes_versicolor",
       "scientific_name": "Trametes versicolor",
-      "common_names_co": ["Cola de pavo"],
+      "common_names_co": [
+        "Cola de pavo"
+      ],
       "toxicity_level": "INEDIBLE_WOODY",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 20,
@@ -266,7 +337,9 @@
     {
       "id": "cerrena_hydnoides",
       "scientific_name": "Cerrena hydnoides",
-      "common_names_co": ["Políporo peludo negro"],
+      "common_names_co": [
+        "Políporo peludo negro"
+      ],
       "toxicity_level": "INEDIBLE_WOODY",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 136,
@@ -276,12 +349,482 @@
     {
       "id": "favolus_tenuiculus",
       "scientific_name": "Favolus tenuiculus",
-      "common_names_co": ["Políporo hexagonal blanco"],
+      "common_names_co": [
+        "Políporo hexagonal blanco"
+      ],
       "toxicity_level": "INEDIBLE_OR_UNKNOWN",
       "biosecurity_alert": false,
       "gbif_co_still_image_count": 91,
       "colombia_notes": "Políporo blanco crema translúcido con poros hexagonales en ramas caídas de bosques neotropicales.",
       "safety_note": "Hongo descomponedor de madera; no recomendado para consumo."
+    },
+    {
+      "id": "psilocybe_hoogshagenii",
+      "scientific_name": "Psilocybe hoogshagenii",
+      "common_names_co": [
+        "Hongo pajarito",
+        "Psilocybe cónico"
+      ],
+      "toxicity_level": "PSYCHOACTIVE_TOXIC_CAUTION",
+      "biosecurity_alert": true,
+      "gbif_co_still_image_count": 132,
+      "colombia_notes": "Especie pequeña de sombrero cónico frecuente en potreros húmedos y bosques andinos de Colombia.",
+      "safety_note": "Especie psicoactiva con psilocibina; sujeta a precaución médica y legal. No consumir."
+    },
+    {
+      "id": "dacrymyces_spathularius",
+      "scientific_name": "Dacrymyces spathularius",
+      "common_names_co": [
+        "Gelatina naranja",
+        "Espátula naranja"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 124,
+      "colombia_notes": "Hongo gelatinoso naranja brillante en forma de abanico muy común sobre madera húmeda en Colombia.",
+      "safety_note": "Diminuto y gelatinoso; sin valor culinario."
+    },
+    {
+      "id": "calycina_claroflava",
+      "scientific_name": "Calycina claroflava",
+      "common_names_co": [
+        "Copita amarilla de madera"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 116,
+      "colombia_notes": "Ascomiceto pequeño de color amarillo limón que forma grupos densos sobre madera decorticada húmeda.",
+      "safety_note": "Especie diminuta saprófita; no comestible."
+    },
+    {
+      "id": "leucocoprinus_fragilissimus",
+      "scientific_name": "Leucocoprinus fragilissimus",
+      "common_names_co": [
+        "Sombrilla amarilla frágil"
+      ],
+      "toxicity_level": "INEDIBLE_CAUTION",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 100,
+      "colombia_notes": "Hongo sumamente delicado de tono amarillo pálido muy frecuente en hojarasca húmeda y jardines.",
+      "safety_note": "Muy frágil y potencialmente irritante; no consumir."
+    },
+    {
+      "id": "lentinus_crinitus",
+      "scientific_name": "Lentinus crinitus",
+      "common_names_co": [
+        "Embudo peludo tropical"
+      ],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 89,
+      "colombia_notes": "Políporo laminar en forma de copa con borde piloso muy común sobre troncos expuestos en tierra caliente.",
+      "safety_note": "Textura coriácea y fibrosa cuando madura; no recomendado para consumo."
+    },
+    {
+      "id": "irpex_rosettiformis",
+      "scientific_name": "Irpex rosettiformis",
+      "common_names_co": [
+        "Roseta blanca de madera"
+      ],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 75,
+      "colombia_notes": "Hongo lignícola blanco-crema en rosetas que crece sobre ramas caídas en bosques húmedos.",
+      "safety_note": "Textura coriácea descomponedora de madera; no comestible."
+    },
+    {
+      "id": "marasmius_haematocephalus",
+      "scientific_name": "Marasmius haematocephalus",
+      "common_names_co": [
+        "Paragüitas vinotinto"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 72,
+      "colombia_notes": "Sombrillita estriada color rojo-vinotinto muy visible sobre ramitas y hojarasca en bosques tropicales.",
+      "safety_note": "Especie diminuta de valor ecológico; no comestible."
+    },
+    {
+      "id": "cyptotrama_asprata",
+      "scientific_name": "Cyptotrama asprata",
+      "common_names_co": [
+        "Hongo amarillo erizado"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 64,
+      "colombia_notes": "Agárico llamativo amarillo-naranja cubierto de escamas cónicas sobre madera caída en los Andes.",
+      "safety_note": "Sin uso culinario confirmado; tratar como no comestible."
+    },
+    {
+      "id": "phillipsia_domingensis",
+      "scientific_name": "Phillipsia domingensis",
+      "common_names_co": [
+        "Copa morada tropical"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 62,
+      "colombia_notes": "Hongo en copa carnosa de tonos rosados a violáceos frecuentes en madera húmeda neotropical.",
+      "safety_note": "Especie forestal ornamental; no comestible."
+    },
+    {
+      "id": "earliella_scabrosa",
+      "scientific_name": "Earliella scabrosa",
+      "common_names_co": [
+        "Repisa bicolor de finca"
+      ],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 59,
+      "colombia_notes": "Políporo rojizo oscuro con margen blanco crema muy común en cercas y troncos de tierra templada y cálida.",
+      "safety_note": "Hongo leñoso perenne; no comestible."
+    },
+    {
+      "id": "oudemansiella_cubensis",
+      "scientific_name": "Oudemansiella cubensis",
+      "common_names_co": [
+        "Porcelana blanca tropical"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 58,
+      "colombia_notes": "Hongo de sombrero blanco marfil algo viscoso que fructifica sobre madera en descomposición.",
+      "safety_note": "Comestibilidad silvestre no confirmada; requiere verificación taxonómica experta."
+    },
+    {
+      "id": "candolleomyces_candolleanus",
+      "scientific_name": "Candolleomyces candolleanus",
+      "common_names_co": [
+        "Frágil de jardín"
+      ],
+      "toxicity_level": "INEDIBLE_CAUTION",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 48,
+      "colombia_notes": "Muy común en céspedes urbanos, parques y bases de árboles en ciudades colombianas tras lluvias.",
+      "safety_note": "Especie frágil que se confunde con hongos tóxicos de césped; no recomendado."
+    },
+    {
+      "id": "panus_strigellus",
+      "scientific_name": "Panus strigellus",
+      "common_names_co": [
+        "Embudo morado de tronco"
+      ],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 48,
+      "colombia_notes": "Hongo neotropical coriáceo con tonos violáceos cuando joven sobre troncos caídos de zonas cálidas.",
+      "safety_note": "Carne tenaz y coriácea; sin interés gastronómico."
+    },
+    {
+      "id": "aseroe_rubra",
+      "scientific_name": "Aseroe rubra",
+      "common_names_co": [
+        "Estrella de mar fétida",
+        "Anémona de bosque"
+      ],
+      "toxicity_level": "INEDIBLE_CAUTION",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 46,
+      "colombia_notes": "Hongo estrella rojo de olor fétido frecuente en mantillo de bosques andinos, jardines y pinares.",
+      "safety_note": "Fétido y no comestible; atrae moscas dispersoras de esporas."
+    },
+    {
+      "id": "leucocoprinus_cretaceus",
+      "scientific_name": "Leucocoprinus cretaceus",
+      "common_names_co": [
+        "Copo blanco de compost"
+      ],
+      "toxicity_level": "INEDIBLE_CAUTION",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 43,
+      "colombia_notes": "Hongo blanco muy escamoso habitual en abonos orgánicos, aserrín y suelos de viveros en Colombia.",
+      "safety_note": "Posible toxicidad gastrointestinal leve; no consumir."
+    },
+    {
+      "id": "suillus_luteus",
+      "scientific_name": "Suillus luteus",
+      "common_names_co": [
+        "Hongo de pino",
+        "Boleto anillado"
+      ],
+      "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 34,
+      "colombia_notes": "Muy abundante en plantaciones de pino de Boyacá, Cundinamarca, Antioquia y Valle del Cauca.",
+      "safety_note": "Tiene poros esponjosos (no láminas) y cutícula viscosa; requiere confirmación experta antes de uso."
+    },
+    {
+      "id": "leucocoprinus_birnbaumii",
+      "scientific_name": "Leucocoprinus birnbaumii",
+      "common_names_co": [
+        "Hongo amarillo de matera"
+      ],
+      "toxicity_level": "TOXIC",
+      "biosecurity_alert": true,
+      "gbif_co_still_image_count": 42,
+      "colombia_notes": "Uno de los hongos más vistos en hogares colombianos dentro de materas, invernaderos y tierra húmeda.",
+      "safety_note": "Tóxico gastrointestinal si se ingiere; mantener fuera del alcance de niños y mascotas."
+    },
+    {
+      "id": "amanita_phalloides",
+      "scientific_name": "Amanita phalloides",
+      "common_names_co": [
+        "Oronja verde",
+        "Cicuta verde"
+      ],
+      "toxicity_level": "TOXIC",
+      "biosecurity_alert": true,
+      "gbif_co_still_image_count": 0,
+      "colombia_notes": "Especie introducida de alta prioridad toxicológica reportada bajo pinos y robles en zonas andinas.",
+      "safety_note": "ESPECIE MORTAL: contiene amatoxinas que causan falla hepática irreversible. Nunca consumir ni manipular descuidadamente."
+    },
+    {
+      "id": "agaricus_bisporus",
+      "scientific_name": "Agaricus bisporus",
+      "common_names_co": [
+        "Champiñón común",
+        "Portobello"
+      ],
+      "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 8,
+      "colombia_notes": "Principal hongo cultivado y consumido en Colombia; ocasionalmente observado en suelos abonados.",
+      "safety_note": "Ejemplares silvestres blancos pueden confundirse gravemente con Amanita letales o Agaricus tóxicos."
+    },
+    {
+      "id": "lentinula_edodes",
+      "scientific_name": "Lentinula edodes",
+      "common_names_co": [
+        "Shiitake"
+      ],
+      "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 6,
+      "colombia_notes": "Hongo gourmet de cultivo agroindustrial en expansión en fincas de clima frío y templado en Colombia.",
+      "safety_note": "Consumir siempre bien cocido (crudo puede causar dermatitis flagelada) y confirmar procedencia."
+    },
+    {
+      "id": "trametes_villosa",
+      "scientific_name": "Trametes villosa",
+      "common_names_co": [
+        "Políporo velloso"
+      ],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 21,
+      "colombia_notes": "Políporo delgado con zona superior peluda y poros grises muy común en cercas y ramas de finca.",
+      "safety_note": "Textura coriácea/leñosa; no comestible. Ayuda a evitar falsos positivos con Cola de pavo."
+    },
+    {
+      "id": "stereum_ostrea",
+      "scientific_name": "Stereum ostrea",
+      "common_names_co": [
+        "Falsa cola de pavo"
+      ],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 13,
+      "colombia_notes": "Muy común sobre troncos muertos en bosques húmedos; a diferencia de Trametes, tiene cara inferior lisa sin poros.",
+      "safety_note": "Hongo coriáceo descomponedor; no comestible."
+    },
+    {
+      "id": "cyathus_striatus",
+      "scientific_name": "Cyathus striatus",
+      "common_names_co": [
+        "Nidito de pájaro",
+        "Copa con huevos"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 33,
+      "colombia_notes": "Curioso hongo en forma de pequeño nido con 'huevitos' (peridiolos) frecuente en hojarasca y madera.",
+      "safety_note": "Diminuto e interés ecológico; no comestible."
+    },
+    {
+      "id": "morchella_gracilis",
+      "scientific_name": "Morchella gracilis",
+      "common_names_co": [
+        "Colmenilla andina",
+        "Morilla"
+      ],
+      "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 185,
+      "colombia_notes": "Morilla frecuente en bosques andinos húmedos de Cundinamarca y Boyacá.",
+      "safety_note": "Tóxica en estado crudo; requiere cocción completa y diferenciación experta frente a falsas morillas (Gyromitra)."
+    },
+    {
+      "id": "leratiomyces_ceres",
+      "scientific_name": "Leratiomyces ceres",
+      "common_names_co": [
+        "Cabeza roja de mantillo"
+      ],
+      "toxicity_level": "INEDIBLE_CAUTION",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 176,
+      "colombia_notes": "Muy abundante en parques urbanos, jardines y camas de viruta de madera en Bogotá y clima frío.",
+      "safety_note": "No comestible; reportado con malestar gastrointestinal ocasional."
+    },
+    {
+      "id": "tremella_mesenterica",
+      "scientific_name": "Tremella mesenterica",
+      "common_names_co": [
+        "Mantequilla de bruja",
+        "Gelatina amarilla"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 43,
+      "colombia_notes": "Hongo gelatinoso amarillo-anaranjado brillante común sobre ramas húmedas en descomposición.",
+      "safety_note": "Textura gelatinosa insípida; sin interés culinario."
+    },
+    {
+      "id": "lycoperdon_perlatum",
+      "scientific_name": "Lycoperdon perlatum",
+      "common_names_co": [
+        "Pedo de lobo",
+        "Cuesco perlado"
+      ],
+      "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 42,
+      "colombia_notes": "Muy común en potreros de clima frío, claros de pinares y bordes de sendero andinos.",
+      "safety_note": "Solo ejemplares jóvenes con interior totalmente blanco podrían ser comestibles; nunca inhalar esporas ni confundir con Scleroderma tóxico o Amanita en botón."
+    },
+    {
+      "id": "panaeolus_papilionaceus",
+      "scientific_name": "Panaeolus papilionaceus",
+      "common_names_co": [
+        "Hongo campana de potrero"
+      ],
+      "toxicity_level": "INEDIBLE_CAUTION",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 41,
+      "colombia_notes": "Especie coprófila muy frecuente sobre estiércol en potreros ganaderos de Colombia.",
+      "safety_note": "No comestible; comparte hábitat con especies psicoactivas como Psilocybe cubensis y Panaeolus cyanescens."
+    },
+    {
+      "id": "laccaria_laccata",
+      "scientific_name": "Laccaria laccata",
+      "common_names_co": [
+        "Lacaria lacada",
+        "Engañosa rosada"
+      ],
+      "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 40,
+      "colombia_notes": "Hongo micorrícico rosado-salmón frecuente en suelos húmedos de bosques andinos y robledales.",
+      "safety_note": "Suele confundirse con especies pequeñas tóxicas de suelos forestales; requiere verificación experta."
+    },
+    {
+      "id": "cubamyces_menziesii",
+      "scientific_name": "Cubamyces menziesii",
+      "common_names_co": [
+        "Abanico blanco de tronco"
+      ],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 40,
+      "colombia_notes": "Políporo delgado blanquecino en repisa común sobre madera caída en tierra caliente y templada.",
+      "safety_note": "Textura coriácea descomponedora de madera; no comestible."
+    },
+    {
+      "id": "xeromphalina_tenuipes",
+      "scientific_name": "Xeromphalina tenuipes",
+      "common_names_co": [
+        "Sombrilla naranja aterciopelada"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 38,
+      "colombia_notes": "Hongo llamativo naranja a óxido con pie oscuro aterciopelado sobre troncos en descomposición.",
+      "safety_note": "Sin valor culinario confirmado; no consumir."
+    },
+    {
+      "id": "panellus_pusillus",
+      "scientific_name": "Panellus pusillus",
+      "common_names_co": [
+        "Abanico blanco luminoso"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 37,
+      "colombia_notes": "Pequeño abanico crema en grupos densos sobre ramas húmedas; conocido por tenue bioluminiscencia.",
+      "safety_note": "Diminuto e interés biológico; no comestible."
+    },
+    {
+      "id": "auricularia_fuscosuccinea",
+      "scientific_name": "Auricularia fuscosuccinea",
+      "common_names_co": [
+        "Oreja de palo rosada"
+      ],
+      "toxicity_level": "EDIBLE_CONFIRM_LOOKALIKES",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 34,
+      "colombia_notes": "Hongo gelatinoso marrón-rosado muy común sobre madera caída en bosques húmedos neotropicales.",
+      "safety_note": "Confirmar sustrato limpio y taxón antes de cualquier uso culinario."
+    },
+    {
+      "id": "cordyceps_tenuipes",
+      "scientific_name": "Cordyceps tenuipes",
+      "common_names_co": [
+        "Cordyceps blanco de bosque"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 33,
+      "colombia_notes": "Hongo entomopatógeno blanco pulverulento que parasita pupas de insectos en suelos boscosos.",
+      "safety_note": "Interés biocontrolador y ecológico; no consumir ejemplares silvestres."
+    },
+    {
+      "id": "marasmius_berteroi",
+      "scientific_name": "Marasmius berteroi",
+      "common_names_co": [
+        "Paragüitas crema tropical"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 33,
+      "colombia_notes": "Sombrillita delicada con láminas espaciadas muy común sobre hojarasca en bosques húmedos colombianos.",
+      "safety_note": "Pequeño descomponedor de hojarasca; no comestible."
+    },
+    {
+      "id": "stereum_hirsutum",
+      "scientific_name": "Stereum hirsutum",
+      "common_names_co": [
+        "Oreja velluda naranja",
+        "Falsa cola de pavo velluda"
+      ],
+      "toxicity_level": "INEDIBLE_WOODY",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 32,
+      "colombia_notes": "Muy común en cercas, postes y ramas caídas; cara superior vellosa y cara inferior amarilla lisa sin poros.",
+      "safety_note": "Hongo leñoso/coriáceo; no comestible."
+    },
+    {
+      "id": "amanita_xylinivolva",
+      "scientific_name": "Amanita xylinivolva",
+      "common_names_co": [
+        "Amanita andina de volva algodonosa"
+      ],
+      "toxicity_level": "TOXIC",
+      "biosecurity_alert": true,
+      "gbif_co_still_image_count": 31,
+      "colombia_notes": "Amanita nativa descrita en robledales andinos (Quercus humboldtii) de Colombia.",
+      "safety_note": "Género Amanita de alto riesgo toxicológico; tratar como especie tóxica / no consumir."
+    },
+    {
+      "id": "trogia_cantharelloides",
+      "scientific_name": "Trogia cantharelloides",
+      "common_names_co": [
+        "Embudo delgado tropical"
+      ],
+      "toxicity_level": "INEDIBLE_OR_UNKNOWN",
+      "biosecurity_alert": false,
+      "gbif_co_still_image_count": 31,
+      "colombia_notes": "Hongo en embudo blanco-amarillento frecuente en racimos sobre troncos podridos de tierras bajas.",
+      "safety_note": "Sin consumo alimentario confirmado; tratar como no comestible."
     }
   ]
 }

@@ -90,7 +90,7 @@ class ClassifierService {
     } catch (e) {
       _isReady = false;
       _loadError =
-          'Modelo ONNX aún no empaquetado en assets/models/ ($e). La guía de 28 especies sigue 100% disponible offline.';
+          'Modelo ONNX aún no empaquetado en assets/models/ ($e). La guía de especies sigue 100% disponible offline.';
     }
   }
 
