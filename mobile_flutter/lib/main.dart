@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/catalog_screen.dart';
@@ -6,6 +9,7 @@ import 'screens/info_screen.dart';
 import 'screens/scanner_screen.dart';
 import 'services/catalog_repository.dart';
 import 'services/classifier_service.dart';
+import 'services/dataset_sync_service.dart';
 import 'services/local_history_db.dart';
 import 'theme/app_theme.dart';
 import 'widgets/field_components.dart';
@@ -39,11 +43,13 @@ class _HomeShell extends StatefulWidget {
   State<_HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends State<_HomeShell> {
+class _HomeShellState extends State<_HomeShell> with WidgetsBindingObserver {
   final CatalogRepository _catalog = CatalogRepository();
   final ClassifierService _classifier = ClassifierService();
   final LocalHistoryDb _historyDb = LocalHistoryDb();
+  final DatasetSyncService _syncService = DatasetSyncService();
 
+  StreamSubscription<List<ConnectivityResult>>? _connectivitySub;
   int _tabIndex = 0;
   int _historyVersion = 0;
   bool _loading = true;
@@ -53,7 +59,27 @@ class _HomeShellState extends State<_HomeShell> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _connectivitySub = Connectivity().onConnectivityChanged.listen((results) {
+      if (results.any((r) => r != ConnectivityResult.none)) {
+        unawaited(_triggerSilentSync());
+      }
+    });
     _bootstrap();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_triggerSilentSync());
+    }
+  }
+
+  Future<void> _triggerSilentSync() async {
+    final uploaded = await _syncService.syncPendingSilently(_historyDb);
+    if (uploaded > 0 && mounted) {
+      setState(() => _historyVersion += 1);
+    }
   }
 
   Future<void> _bootstrap() async {
@@ -75,6 +101,7 @@ class _HomeShellState extends State<_HomeShell> {
           if (mounted) _showInitialConsentDialog();
         });
       }
+      unawaited(_triggerSilentSync());
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -93,8 +120,8 @@ class _HomeShellState extends State<_HomeShell> {
         icon: const Icon(Icons.eco_outlined, color: AppTheme.forest),
         title: const Text('Tu exploración puede aportar'),
         content: const Text(
-          'FungiColombia funciona sin internet. Puedes permitir que tus próximos hallazgos se incluyan en una exportación para mejorar el modelo colombiano.\n\n'
-          'No se envían automáticamente. El archivo puede incluir fotos y ubicación disponible. Puedes cambiar esta opción en la bitácora.',
+          'FungiColombia funciona sin internet. Si decides contribuir, tus próximos hallazgos se guardan en tu teléfono y se envían automáticamente cuando vuelvas a tener conexión a internet.\n\n'
+          'Solo incluye fotos, especie y ubicación disponible (sin datos personales). Puedes apagarlo cuando quieras en Info o Bitácora.',
         ),
         actions: [
           TextButton(
@@ -116,6 +143,7 @@ class _HomeShellState extends State<_HomeShell> {
       await _historyDb.setContributionConsent(allow);
       if (!mounted) return;
       setState(() => _contributionConsent = allow);
+      if (allow) unawaited(_triggerSilentSync());
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -128,6 +156,8 @@ class _HomeShellState extends State<_HomeShell> {
 
   @override
   void dispose() {
+    _connectivitySub?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     _classifier.dispose();
     super.dispose();
   }
@@ -196,8 +226,10 @@ class _HomeShellState extends State<_HomeShell> {
                   classifier: _classifier,
                   historyDb: _historyDb,
                   contributionConsent: _contributionConsent,
-                  onObservationSaved: () =>
-                      setState(() => _historyVersion += 1),
+                  onObservationSaved: () {
+                    setState(() => _historyVersion += 1);
+                    unawaited(_triggerSilentSync());
+                  },
                 ),
                 CatalogScreen(catalog: _catalog),
                 HistoryScreen(

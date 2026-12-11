@@ -173,10 +173,15 @@ void main() {
   test('DatasetSyncService defaults to unconfigured and handles syncPending cleanly', () async {
     final service = DatasetSyncService();
     expect(service.isConfigured, isFalse);
+    expect(service.isSyncing, isFalse);
 
     final report = await service.syncPending(LocalHistoryDb());
     expect(report.uploaded, 0);
     expect(report.failed, 0);
     expect(report.message, contains('Aportes ZIP'));
+
+    final silentUploaded = await service.syncPendingSilently(LocalHistoryDb());
+    expect(silentUploaded, 0);
+    expect(service.isSyncing, isFalse);
   });
 }

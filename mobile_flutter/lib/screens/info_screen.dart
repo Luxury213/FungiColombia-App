@@ -104,7 +104,7 @@ class InfoScreen extends StatelessWidget {
                 const Padding(
                   padding: EdgeInsets.fromLTRB(18, 0, 18, 8),
                   child: Text(
-                    'Cuando guardas hallazgos en la Bitácora con permiso activo, se almacenan localmente en tu teléfono. Al tener Wi-Fi puedes exportarlos en ZIP o subirlos a la nube para revisión micológica y entrenamiento de futuras versiones.',
+                    'Cuando guardas hallazgos con permiso activo, se almacenan offline en tu teléfono y se envían automáticamente en segundo plano al recuperar conexión a internet (sin presionar botones) para revisión micológica y entrenamiento de futuras versiones. También puedes exportar un ZIP manual desde la Bitácora.',
                     style: TextStyle(color: AppTheme.muted, height: 1.5),
                   ),
                 ),

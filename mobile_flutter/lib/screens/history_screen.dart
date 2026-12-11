@@ -6,7 +6,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../models/field_observation.dart';
-import '../services/dataset_sync_service.dart';
 import '../services/local_history_db.dart';
 import '../theme/app_theme.dart';
 import '../widgets/field_components.dart';
@@ -31,7 +30,6 @@ class HistoryScreen extends StatefulWidget {
 }
 
 class _HistoryScreenState extends State<HistoryScreen> {
-  final DatasetSyncService _syncService = DatasetSyncService();
   List<FieldObservation> _items = const [];
   bool _loading = true;
   bool _busy = false;
@@ -169,27 +167,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
     }
   }
 
-  Future<void> _syncToCloud() async {
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      final report = await _syncService.syncPending(widget.historyDb);
-      await _load();
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(report.message)),
-      );
-    } catch (_) {
-      _showError(
-        'No pudimos sincronizar los aportes con la nube. Verifica tu conexión.',
-      );
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
   String _date(String iso) {
     final date = DateTime.tryParse(iso);
     if (date == null) return iso.split('T').first;
@@ -215,6 +192,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (_loading) return const Center(child: CircularProgressIndicator());
     final consentedCount = _items
         .where((item) => item.contributionConsent)
+        .length;
+    final syncedCount = _items
+        .where(
+          (item) => item.contributionConsent && item.syncStatus == 'synced',
+        )
         .length;
     final pendingSyncCount = _items
         .where(
@@ -268,7 +250,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                '$consentedCount con permiso para contribuir',
+                                pendingSyncCount > 0
+                                    ? '$consentedCount con permiso · $syncedCount enviados · $pendingSyncCount pendientes de envío automático'
+                                    : '$consentedCount con permiso · $syncedCount enviados',
                                 style: const TextStyle(color: AppTheme.white),
                               ),
                             ],
@@ -295,13 +279,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             style: TextStyle(fontWeight: FontWeight.w700),
                           ),
                           subtitle: const Text(
-                            'Permitir exportar próximos hallazgos para mejorar el modelo colombiano.',
+                            'Enviar automáticamente los próximos hallazgos al recuperar internet.',
                           ),
                         ),
                         const Padding(
                           padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
                           child: Text(
-                            'Tú decides cuándo compartir. La exportación incluye fotos y ubicación disponible. Esta opción no cambia los registros anteriores.',
+                            'Sin presionar botones: se guardan en campo y se suben solos cuando tengas conexión. Incluye fotos y ubicación disponible. Esta opción no cambia registros anteriores.',
                             style: TextStyle(
                               fontSize: 12,
                               color: AppTheme.muted,
@@ -328,13 +312,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             : _exportDatasetZip,
                         icon: const Icon(Icons.folder_zip_outlined, size: 20),
                         label: Text('Aportes ZIP ($consentedCount)'),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: pendingSyncCount == 0 || _busy
-                            ? null
-                            : _syncToCloud,
-                        icon: const Icon(Icons.cloud_upload_outlined, size: 20),
-                        label: Text('Subir a nube ($pendingSyncCount)'),
                       ),
                     ],
                   ),
