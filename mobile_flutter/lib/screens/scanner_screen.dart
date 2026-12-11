@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -26,6 +26,7 @@ class ScannerScreen extends StatefulWidget {
     required this.contributionConsent,
     this.onObservationSaved,
   });
+
   final CatalogRepository catalog;
   final ClassifierService classifier;
   final LocalHistoryDb historyDb;
@@ -69,7 +70,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
       });
       if (!widget.classifier.isReady) {
         setState(
-          () => _error = 'El análisis no está disponible en esta instalación. Puedes consultar las fichas en la guía de campo.',
+          () => _error =
+              'El modelo no está disponible en esta instalación. Consulta las fichas en Guía de campo.',
         );
         return;
       }
@@ -93,11 +95,23 @@ class _ScannerScreenState extends State<ScannerScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(
-        () => _error = 'No pudimos abrir o analizar la foto. Revisa el permiso de cámara o galería e intenta de nuevo.',
+        () => _error =
+            'No pudimos abrir o analizar la foto. Revisa el permiso de cámara o galería e intenta de nuevo.',
       );
     } finally {
       if (mounted) setState(() => _running = false);
     }
+  }
+
+  void _resetScanner() {
+    if (_running || _saving) return;
+    setState(() {
+      _selectedBytes = null;
+      _result = null;
+      _error = null;
+      _confirmedLabel = null;
+      _saved = false;
+    });
   }
 
   Future<void> _saveObservation() async {
@@ -152,8 +166,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
         SnackBar(
           content: Text(
             consent
-                ? 'Hallazgo guardado. Podrás incluirlo en tu exportación.'
-                : 'Hallazgo guardado solo en tu dispositivo.',
+                ? 'Hallazgo guardado para el dataset y bitácora.'
+                : 'Hallazgo guardado en tu dispositivo.',
           ),
         ),
       );
@@ -170,193 +184,149 @@ class _ScannerScreenState extends State<ScannerScreen> {
   @override
   Widget build(BuildContext context) {
     final busy = _running || _saving;
+
+    if (_selectedBytes == null) {
+      return FieldPage(
+        child: Center(
+          child: SingleChildScrollView(
+            key: const PageStorageKey('scanner-empty-scroll'),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Center(child: FungiMark(size: 76)),
+                const SizedBox(height: 20),
+                Text(
+                  'Escanea un hongo',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 28),
+                FilledButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () => _pickAndClassify(ImageSource.camera),
+                  icon: const Icon(Icons.camera_alt_outlined),
+                  label: const Text('Tomar foto'),
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () => _pickAndClassify(ImageSource.gallery),
+                  icon: const Icon(Icons.photo_library_outlined),
+                  label: const Text('Galería'),
+                ),
+                if (_running) ...[
+                  const SizedBox(height: 20),
+                  const LinearProgressIndicator(),
+                ],
+                if (!widget.classifier.isReady) ...[
+                  const SizedBox(height: 20),
+                  const FieldNotice(
+                    title: 'Análisis no disponible',
+                    message:
+                        'El modelo ONNX no está cargado. Consulta la guía de campo en la siguiente pestaña.',
+                  ),
+                ],
+                if (_error != null) ...[
+                  const SizedBox(height: 16),
+                  FieldNotice(
+                    title: 'Algo salió mal',
+                    message: _error!,
+                    danger: true,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return FieldPage(
       child: ListView(
-        key: const PageStorageKey('scanner-scroll'),
+        key: const PageStorageKey('scanner-result-scroll'),
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
-          const FieldHeading(
-            eyebrow: 'TU GUÍA MICOLÓGICA',
-            title: 'Cada hallazgo,\nun nuevo mundo.',
-            description: 'Acércate, observa y conoce los hongos de Colombia.',
-          ),
-          const SizedBox(height: 24),
-          if (_selectedBytes == null)
-            _captureCard(context)
-          else
-            ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Stack(
-                alignment: Alignment.bottomLeft,
-                children: [
-                  Image.memory(
-                    _selectedBytes!,
-                    height: 260,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    semanticLabel: 'Fotografía seleccionada para el análisis',
-                    errorBuilder: (_, _, _) => const SizedBox(
-                      height: 200,
-                      child: Center(child: Text('No se pudo mostrar la foto')),
-                    ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Stack(
+              alignment: Alignment.topRight,
+              children: [
+                Image.memory(
+                  _selectedBytes!,
+                  height: 250,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  semanticLabel: 'Fotografía seleccionada para el análisis',
+                  errorBuilder: (_, _, _) => const SizedBox(
+                    height: 200,
+                    child: Center(child: Text('No se pudo mostrar la foto')),
                   ),
-                  const Padding(
-                    padding: EdgeInsets.all(14),
-                    child: FieldBadge(
-                      label: 'TU OBSERVACIÓN',
-                      icon: Icons.photo_outlined,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          const SizedBox(height: 16),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final camera = FilledButton.icon(
-                onPressed: busy
-                    ? null
-                    : () => _pickAndClassify(ImageSource.camera),
-                icon: const Icon(Icons.camera_alt_outlined),
-                label: Text(
-                  _selectedBytes == null ? 'Tomar foto' : 'Nueva foto',
                 ),
-              );
-              final gallery = OutlinedButton.icon(
-                onPressed: busy
-                    ? null
-                    : () => _pickAndClassify(ImageSource.gallery),
-                icon: const Icon(Icons.photo_library_outlined),
-                label: const Text('Galería'),
-              );
-              if (constraints.maxWidth < 300 ||
-                  MediaQuery.textScalerOf(context).scale(1) > 1.3) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [camera, const SizedBox(height: 10), gallery],
-                );
-              }
-              return Row(
-                children: [
-                  Expanded(child: camera),
-                  const SizedBox(width: 12),
-                  Expanded(child: gallery),
-                ],
-              );
-            },
+                Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: IconButton.filledTonal(
+                    onPressed: busy ? null : _resetScanner,
+                    tooltip: 'Limpiar foto',
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () => _pickAndClassify(ImageSource.camera),
+                  icon: const Icon(Icons.camera_alt_outlined),
+                  label: const Text('Tomar foto'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () => _pickAndClassify(ImageSource.gallery),
+                  icon: const Icon(Icons.photo_library_outlined),
+                  label: const Text('Galería'),
+                ),
+              ),
+            ],
           ),
           if (_running) ...[
-            const SizedBox(height: 20),
-            Semantics(
-              liveRegion: true,
-              child: const Column(
-                children: [
-                  LinearProgressIndicator(),
-                  SizedBox(height: 10),
-                  Text('Analizando tu observación…'),
-                ],
-              ),
-            ),
-          ],
-          if (!widget.classifier.isReady) ...[
-            const SizedBox(height: 20),
-            const FieldNotice(
-              title: 'Análisis no disponible',
-              message: 'No se pudo cargar el modelo de identificación. La guía de especies sigue disponible sin internet.',
+            const SizedBox(height: 18),
+            const Column(
+              children: [
+                LinearProgressIndicator(),
+                SizedBox(height: 10),
+                Text('Analizando fotografía…'),
+              ],
             ),
           ],
           if (_error != null) ...[
             const SizedBox(height: 16),
-            Semantics(
-              liveRegion: true,
-              child: FieldNotice(
-                title: 'Algo salió mal',
-                message: _error!,
-                danger: true,
-              ),
+            FieldNotice(
+              title: 'Algo salió mal',
+              message: _error!,
+              danger: true,
             ),
           ],
           if (_result != null) ...[
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             _resultSection(context, _result!),
           ],
-          const SizedBox(height: 24),
-          if (_result == null) ...[
-            Text(
-              'Una buena foto hace la diferencia',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 12),
-            const _PhotoTip(
-              number: '01',
-              title: 'Acércate al hongo',
-              message: 'Enfoca el sombrero y evita el fondo lejano.',
-            ),
-            const _PhotoTip(
-              number: '02',
-              title: 'Busca luz natural',
-              message: 'Incluye el pie y las láminas si son visibles.',
-            ),
-            const SizedBox(height: 16),
-          ],
-          FieldNotice(
-            title: 'Observar también es cuidar',
-            message: widget.catalog.disclaimer,
-            icon: Icons.health_and_safety_outlined,
-          ),
         ],
       ),
     );
   }
-
-  Widget _captureCard(BuildContext context) => Container(
-    padding: const EdgeInsets.all(24),
-    decoration: BoxDecoration(
-      color: AppTheme.forest,
-      borderRadius: BorderRadius.circular(22),
-    ),
-    child: Column(
-      children: [
-        Row(
-          children: [
-            const Icon(
-              Icons.crop_free_rounded,
-              color: AppTheme.ochre,
-              size: 22,
-            ),
-            const Spacer(),
-            Text(
-              '${widget.catalog.species.length} ESPECIES',
-              style: const TextStyle(
-                color: AppTheme.white,
-                fontSize: 11,
-                letterSpacing: 1.8,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        const FungiMark(size: 100, color: AppTheme.white),
-        const SizedBox(height: 12),
-        const Text(
-          'Tu próxima observación empieza aquí',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: AppTheme.white,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 8),
-        const Text(
-          'Fotografía un hongo para explorar posibles coincidencias.',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: AppTheme.white, height: 1.5),
-        ),
-      ],
-    ),
-  );
 
   Widget _resultSection(
     BuildContext context,
@@ -378,7 +348,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
         FieldNotice(
           title: 'Fuera de catálogo / Especie desconocida',
           message:
-              'La confianza máxima (${(result.maxProbability * 100).toStringAsFixed(1)} %) es menor al umbral de ${(result.openSetThreshold * 100).toStringAsFixed(0)} %. Prueba una foto más cercana del sombrero y las láminas.',
+              'Confianza máxima ${(result.maxProbability * 100).toStringAsFixed(1)} % (< ${(result.openSetThreshold * 100).toStringAsFixed(0)} %).',
         ),
         const SizedBox(height: 16),
       ],
@@ -388,10 +358,10 @@ class _ScannerScreenState extends State<ScannerScreen> {
       ),
       const SizedBox(height: 4),
       Text(
-        'Análisis offline · ${result.inferenceTimeMs} ms · No confirma identidad',
+        'Offline · ${result.inferenceTimeMs} ms',
         style: const TextStyle(color: AppTheme.muted, fontSize: 12),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: 12),
       Card(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -399,7 +369,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
             children: [
               for (final candidate in result.topCandidates)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.only(bottom: 10),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(8),
                     onTap: candidate.species == null
@@ -412,7 +382,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                             ),
                           ),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Column(
                         children: [
                           Row(
@@ -440,19 +410,18 @@ class _ScannerScreenState extends State<ScannerScreen> {
                                 ),
                             ],
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 8),
                           LinearProgressIndicator(
                             value: candidate.probability.clamp(0, 1),
                             minHeight: 5,
                             borderRadius: BorderRadius.circular(3),
-                            semanticsLabel:
-                                'Confianza de ${candidate.scientificName}',
                           ),
                         ],
                       ),
                     ),
                   ),
                 ),
+              const SizedBox(height: 4),
               DropdownButtonFormField<String>(
                 key: ValueKey(result),
                 initialValue: _confirmedLabel,
@@ -477,12 +446,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     ? null
                     : (value) => setState(() => _confirmedLabel = value),
               ),
-              const SizedBox(height: 10),
-              const Text(
-                'Puedes corregir la etiqueta. Esto no confirma la identificación ni la comestibilidad.',
-                style: TextStyle(fontSize: 12, color: AppTheme.muted),
-              ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
@@ -504,45 +468,5 @@ class _ScannerScreenState extends State<ScannerScreen> {
         ),
       ),
     ],
-  );
-}
-
-class _PhotoTip extends StatelessWidget {
-  const _PhotoTip({
-    required this.number,
-    required this.title,
-    required this.message,
-  });
-  final String number;
-  final String title;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          number,
-          style: const TextStyle(
-            color: AppTheme.earth,
-            fontWeight: FontWeight.w700,
-            fontSize: 15,
-          ),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 2),
-              Text(message, style: const TextStyle(color: AppTheme.muted)),
-            ],
-          ),
-        ),
-      ],
-    ),
   );
 }

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/catalog_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/info_screen.dart';
 import 'screens/scanner_screen.dart';
 import 'services/catalog_repository.dart';
 import 'services/classifier_service.dart';
@@ -206,6 +207,11 @@ class _HomeShellState extends State<_HomeShell> {
                   historyVersion: _historyVersion,
                   onExplore: () => setState(() => _tabIndex = 0),
                 ),
+                InfoScreen(
+                  catalog: _catalog,
+                  contributionConsent: _contributionConsent,
+                  onConsentChanged: _updateConsent,
+                ),
               ],
             ),
       bottomNavigationBar: DecoratedBox(
@@ -224,12 +230,17 @@ class _HomeShellState extends State<_HomeShell> {
             NavigationDestination(
               icon: Icon(Icons.menu_book_outlined),
               selectedIcon: Icon(Icons.menu_book),
-              label: 'Guía de campo',
+              label: 'Guía',
             ),
             NavigationDestination(
               icon: Icon(Icons.history_outlined),
               selectedIcon: Icon(Icons.history),
               label: 'Bitácora',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.info_outline),
+              selectedIcon: Icon(Icons.info),
+              label: 'Info',
             ),
           ],
         ),

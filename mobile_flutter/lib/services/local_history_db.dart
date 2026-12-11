@@ -113,6 +113,16 @@ class LocalHistoryDb {
     );
   }
 
+  Future<void> markAsSynced(List<int> ids) async {
+    if (ids.isEmpty) return;
+    final db = await _getDb();
+    final placeholders = List.filled(ids.length, '?').join(',');
+    await db.rawUpdate(
+      "UPDATE $_table SET sync_status = 'synced' WHERE id IN ($placeholders)",
+      ids,
+    );
+  }
+
   Future<int> deleteById(int id) async {
     final db = await _getDb();
     return db.delete(_table, where: 'id = ?', whereArgs: [id]);

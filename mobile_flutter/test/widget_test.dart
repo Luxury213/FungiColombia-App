@@ -7,6 +7,7 @@ import 'package:fungi_colombia_app/models/fungi_species.dart';
 import 'package:fungi_colombia_app/services/biosecurity_evaluator.dart';
 import 'package:fungi_colombia_app/services/catalog_repository.dart';
 import 'package:fungi_colombia_app/services/classifier_service.dart';
+import 'package:fungi_colombia_app/services/dataset_sync_service.dart';
 import 'package:fungi_colombia_app/services/local_history_db.dart';
 
 void main() {
@@ -167,5 +168,15 @@ void main() {
     );
     expect(pvtTensor.length, 3 * 224 * 224);
     expect(pvtTensor.last, lessThan(0.0));
+  });
+
+  test('DatasetSyncService defaults to unconfigured and handles syncPending cleanly', () async {
+    final service = DatasetSyncService();
+    expect(service.isConfigured, isFalse);
+
+    final report = await service.syncPending(LocalHistoryDb());
+    expect(report.uploaded, 0);
+    expect(report.failed, 0);
+    expect(report.message, contains('Aportes ZIP'));
   });
 }
