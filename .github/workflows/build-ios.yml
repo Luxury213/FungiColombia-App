@@ -67,7 +67,7 @@ jobs:
         run: |
           flutter build ios --config-only --release --no-codesign
           if [ -f ios/Podfile ]; then
-            sed -i '' "s/^# platform :ios, .*/platform :ios, '15.0'/" ios/Podfile || true
+            sed -i '' "s/^#\{0,1\} *platform :ios, .*/platform :ios, '16.0'/" ios/Podfile || true
           fi
           flutter build ios --release --no-codesign \
             --dart-define="SUPABASE_URL=${{ secrets.SUPABASE_URL }}" \
