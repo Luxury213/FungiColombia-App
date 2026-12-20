@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:image/image.dart' as img;
 import 'package:fungi_colombia_app/models/field_observation.dart';
 import 'package:fungi_colombia_app/models/fungi_species.dart';
@@ -205,18 +207,108 @@ void main() {
     expect(pvtTensor.last, lessThan(0.0));
   });
 
-  test('DatasetSyncService defaults to unconfigured and handles syncPending cleanly', () async {
-    final service = DatasetSyncService();
-    expect(service.isConfigured, isFalse);
-    expect(service.isSyncing, isFalse);
+  test('DatasetSyncService defaults to Oracle backend and handles empty URL cleanly', () async {
+    final defaultService = DatasetSyncService();
+    expect(defaultService.isConfigured, isTrue);
+    expect(defaultService.apiBaseUrl, 'https://fungicolombia.duckdns.org');
+    expect(defaultService.isSyncing, isFalse);
 
-    final report = await service.syncPending(LocalHistoryDb());
+    final unconfigured = DatasetSyncService(apiBaseUrl: '');
+    expect(unconfigured.isConfigured, isFalse);
+    expect(unconfigured.isSyncing, isFalse);
+
+    final report = await unconfigured.syncPending(LocalHistoryDb());
     expect(report.uploaded, 0);
     expect(report.failed, 0);
     expect(report.message, contains('Aportes ZIP'));
 
-    final silentUploaded = await service.syncPendingSilently(LocalHistoryDb());
+    final silentUploaded = await unconfigured.syncPendingSilently(LocalHistoryDb());
     expect(silentUploaded, 0);
-    expect(service.isSyncing, isFalse);
+    expect(unconfigured.isSyncing, isFalse);
+  });
+
+  test('DatasetSyncService uploads consented pending observation as multipart POST', () async {
+    final tmpDir = Directory.systemTemp.createTempSync('fungi_sync_test_');
+    final db = LocalHistoryDb(dbPathOverride: '${tmpDir.path}/test_history.db');
+    try {
+      final imgFile = File('${tmpDir.path}/sample.jpg')
+        ..writeAsBytesSync([0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3, 4]);
+
+      final pendingId = await db.insert(
+        FieldObservation(
+          createdAtIso: '2026-12-20T13:00:00Z',
+          imagePath: imgFile.path,
+          predictedSpecies: 'Pleurotus ostreatus',
+          confirmedSpecies: 'Pleurotus ostreatus',
+          confidence: 0.94,
+          isUnknown: false,
+          biosecurityAlert: false,
+          notes: 'Prueba Oracle',
+          contributionConsent: true,
+          syncStatus: 'pending_upload',
+          latitude: 3.4516,
+          longitude: -76.5320,
+        ),
+      );
+      await db.insert(
+        FieldObservation(
+          createdAtIso: '2026-12-20T13:01:00Z',
+          imagePath: imgFile.path,
+          predictedSpecies: 'Amanita muscaria',
+          confidence: 0.89,
+          isUnknown: false,
+          biosecurityAlert: true,
+          notes: 'Solo local',
+          contributionConsent: false,
+          syncStatus: 'local_only',
+        ),
+      );
+
+      final captured = <http.Request>[];
+      final mockClient = MockClient((request) async {
+        captured.add(request);
+        return http.Response('{"id":"abc","status":"pending"}', 201);
+      });
+
+      final service = DatasetSyncService(client: mockClient);
+      final report = await service.syncPending(db);
+
+      expect(report.uploaded, 1);
+      expect(report.failed, 0);
+      expect(captured.length, 1);
+
+      final req = captured.single;
+      final bodyText = latin1.decode(req.bodyBytes);
+      expect(req.method, 'POST');
+      expect(
+        req.url.toString(),
+        'https://fungicolombia.duckdns.org/api/v1/contributions',
+      );
+      expect(req.headers['content-type'], startsWith('multipart/form-data'));
+      expect(bodyText, contains('name="predicted_species"'));
+      expect(bodyText, contains('Pleurotus ostreatus'));
+      expect(bodyText, contains('name="confirmed_species"'));
+      expect(bodyText, contains('name="confidence"'));
+      expect(bodyText, contains('0.94'));
+      expect(bodyText, contains('name="is_unknown"'));
+      expect(bodyText, contains('name="biosecurity_alert"'));
+      expect(bodyText, contains('name="latitude"'));
+      expect(bodyText, contains('3.4516'));
+      expect(bodyText, contains('name="longitude"'));
+      expect(bodyText, contains('-76.532'));
+      expect(bodyText, contains('name="app_version"'));
+      expect(bodyText, contains('2.1.0'));
+      expect(bodyText, contains('name="image"; filename="sample.jpg"'));
+      expect(bodyText, contains('content-type: image/jpeg'));
+
+      final rows = await db.getAll();
+      final uploadedRow = rows.firstWhere((r) => r.id == pendingId);
+      final localRow = rows.firstWhere((r) => r.id != pendingId);
+      expect(uploadedRow.syncStatus, 'synced');
+      expect(localRow.syncStatus, 'local_only');
+    } finally {
+      await db.close();
+      tmpDir.deleteSync(recursive: true);
+    }
   });
 }

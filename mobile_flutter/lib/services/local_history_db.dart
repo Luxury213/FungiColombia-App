@@ -6,11 +6,14 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import '../models/field_observation.dart';
 
 class LocalHistoryDb {
+  LocalHistoryDb({this.dbPathOverride});
+
   static const _dbName = 'fungi_colombia_history.db';
   static const _table = 'observations';
   static const _settingsTable = 'app_settings';
   static const _consentKey = 'contribution_consent';
 
+  final String? dbPathOverride;
   Database? _db;
 
   Future<Database> _getDb() async {
@@ -19,8 +22,7 @@ class LocalHistoryDb {
       sqfliteFfiInit();
       databaseFactory = databaseFactoryFfi;
     }
-    final dbDir = await getDatabasesPath();
-    final path = p.join(dbDir, _dbName);
+    final path = dbPathOverride ?? p.join(await getDatabasesPath(), _dbName);
     _db = await openDatabase(
       path,
       version: 2,
@@ -126,6 +128,11 @@ class LocalHistoryDb {
   Future<int> deleteById(int id) async {
     final db = await _getDb();
     return db.delete(_table, where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<void> close() async {
+    await _db?.close();
+    _db = null;
   }
 
   static String slugifySpecies(String label) {
