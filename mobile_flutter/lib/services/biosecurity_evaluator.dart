@@ -2,7 +2,7 @@ import '../models/fungi_species.dart';
 import '../models/prediction_result.dart';
 
 class BiosecurityEvaluator {
-  static const double defaultOpenSetThreshold = 0.65;
+  static const double defaultOpenSetThreshold = 0.90;
   static const double defaultToxicTop3Threshold = 0.15;
 
   /// Evaluates raw class probabilities using:

@@ -81,7 +81,7 @@ class InfoScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   const Text(
-                    '• Filtro Open-Set: si la confianza máxima es menor al 65 %, la app responde "Fuera de catálogo" en vez de adivinar.\n'
+                    '• Filtro Open-Set: si la confianza máxima es menor al 90 %, la app responde "Fuera de catálogo" en vez de adivinar.\n'
                     '• Alerta roja prioritaria: si entre las 3 primeras opciones aparece una especie tóxica o psicoactiva (≥ 15 %), se muestra advertencia inmediata.',
                     style: TextStyle(color: AppTheme.muted, height: 1.5),
                   ),

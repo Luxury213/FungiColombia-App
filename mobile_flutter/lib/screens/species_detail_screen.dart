@@ -64,7 +64,30 @@ class SpeciesDetailScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: SizedBox(
+              height: 220,
+              width: double.infinity,
+              child: Image.asset(
+                species.thumbAssetPath,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => Container(
+                  color: AppTheme.mist,
+                  child: const Center(child: FungiMark(size: 72)),
+                ),
+              ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(top: 6, left: 4),
+            child: Text(
+              'Fotografía de referencia offline (GBIF / iNaturalist CC)',
+              style: TextStyle(fontSize: 12, color: AppTheme.muted),
+            ),
+          ),
+          const SizedBox(height: 16),
           FieldNotice(
             title: species.biosecurityAlert
                 ? 'Alerta de bioseguridad · No consumir'

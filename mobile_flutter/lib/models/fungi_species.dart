@@ -21,6 +21,8 @@ class FungiSpecies {
 
   bool get isEdibleConfirm => toxicityLevel.startsWith('EDIBLE');
 
+  String get thumbAssetPath => 'assets/species_thumbs/$id.jpg';
+
   String get riskBadgeLabel {
     switch (toxicityLevel) {
       case 'TOXIC':

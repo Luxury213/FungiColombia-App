@@ -1,0 +1,493 @@
+{
+  "id_count": 24,
+  "ood_count": 24,
+  "id_max_prob_mean": 0.8935,
+  "id_max_prob_median": 0.9915,
+  "ood_max_prob_mean": 0.3877,
+  "ood_max_prob_median": 0.2946,
+  "recommended_tau": 0.9,
+  "sweep": [
+    {
+      "tau": 0.5,
+      "id_accept_rate": 0.875,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 0.75,
+      "balanced_score": 0.8125
+    },
+    {
+      "tau": 0.55,
+      "id_accept_rate": 0.875,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 0.7917,
+      "balanced_score": 0.8333
+    },
+    {
+      "tau": 0.6,
+      "id_accept_rate": 0.875,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 0.7917,
+      "balanced_score": 0.8333
+    },
+    {
+      "tau": 0.65,
+      "id_accept_rate": 0.875,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 0.7917,
+      "balanced_score": 0.8333
+    },
+    {
+      "tau": 0.7,
+      "id_accept_rate": 0.8333,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 0.8333,
+      "balanced_score": 0.8333
+    },
+    {
+      "tau": 0.75,
+      "id_accept_rate": 0.8333,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 0.8333,
+      "balanced_score": 0.8333
+    },
+    {
+      "tau": 0.8,
+      "id_accept_rate": 0.7917,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 0.875,
+      "balanced_score": 0.8333
+    },
+    {
+      "tau": 0.85,
+      "id_accept_rate": 0.7917,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 0.9167,
+      "balanced_score": 0.8542
+    },
+    {
+      "tau": 0.9,
+      "id_accept_rate": 0.7917,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 1.0,
+      "balanced_score": 0.8958
+    },
+    {
+      "tau": 0.95,
+      "id_accept_rate": 0.7917,
+      "id_acc_when_accepted": 1.0,
+      "ood_reject_rate": 1.0,
+      "balanced_score": 0.8958
+    }
+  ],
+  "id_results": [
+    {
+      "label": "Suillus luteus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\suillus_luteus_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3517902/medium.jpg",
+      "kind": "id",
+      "pred": "Suillus luteus",
+      "max_prob": 0.6961,
+      "correct": true
+    },
+    {
+      "label": "Suillus luteus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\suillus_luteus_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3515182/medium.jpg",
+      "kind": "id",
+      "pred": "Suillus luteus",
+      "max_prob": 0.7763,
+      "correct": true
+    },
+    {
+      "label": "Leucocoprinus birnbaumii",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\leucocoprinus_birnbaumii_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259702258/medium.jpeg",
+      "kind": "id",
+      "pred": "Leucocoprinus birnbaumii",
+      "max_prob": 0.9999,
+      "correct": true
+    },
+    {
+      "label": "Leucocoprinus birnbaumii",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\leucocoprinus_birnbaumii_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/188186972/medium.jpeg",
+      "kind": "id",
+      "pred": "Leucocoprinus birnbaumii",
+      "max_prob": 0.9885,
+      "correct": true
+    },
+    {
+      "label": "Morchella gracilis",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\morchella_gracilis_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/622508633/medium.jpg",
+      "kind": "id",
+      "pred": "Morchella gracilis",
+      "max_prob": 0.9945,
+      "correct": true
+    },
+    {
+      "label": "Morchella gracilis",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\morchella_gracilis_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/622930713/medium.jpg",
+      "kind": "id",
+      "pred": "Morchella gracilis",
+      "max_prob": 0.9849,
+      "correct": true
+    },
+    {
+      "label": "Amanita phalloides",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\amanita_phalloides_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/112886034/medium.jpg",
+      "kind": "id",
+      "pred": "Amanita brunneolocularis",
+      "max_prob": 0.4069,
+      "correct": false
+    },
+    {
+      "label": "Amanita phalloides",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\amanita_phalloides_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/190096041/medium.jpeg",
+      "kind": "id",
+      "pred": "Amanita phalloides",
+      "max_prob": 0.9996,
+      "correct": true
+    },
+    {
+      "label": "Lycoperdon perlatum",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\lycoperdon_perlatum_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/344685611/medium.jpg",
+      "kind": "id",
+      "pred": "Lycoperdon perlatum",
+      "max_prob": 0.982,
+      "correct": true
+    },
+    {
+      "label": "Lycoperdon perlatum",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\lycoperdon_perlatum_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/111983827/medium.jpeg",
+      "kind": "id",
+      "pred": "Lycoperdon perlatum",
+      "max_prob": 0.9993,
+      "correct": true
+    },
+    {
+      "label": "Leratiomyces ceres",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\leratiomyces_ceres_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1304543/medium.jpg",
+      "kind": "id",
+      "pred": "Leratiomyces ceres",
+      "max_prob": 0.986,
+      "correct": true
+    },
+    {
+      "label": "Leratiomyces ceres",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\leratiomyces_ceres_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1320919/medium.jpg",
+      "kind": "id",
+      "pred": "Leratiomyces ceres",
+      "max_prob": 0.9591,
+      "correct": true
+    },
+    {
+      "label": "Amanita xylinivolva",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\amanita_xylinivolva_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/105026686/medium.jpeg",
+      "kind": "id",
+      "pred": "Amanita xylinivolva",
+      "max_prob": 0.9989,
+      "correct": true
+    },
+    {
+      "label": "Amanita xylinivolva",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\amanita_xylinivolva_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/132493227/medium.jpeg",
+      "kind": "id",
+      "pred": "Amanita xylinivolva",
+      "max_prob": 0.9661,
+      "correct": true
+    },
+    {
+      "label": "Agaricus bisporus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\agaricus_bisporus_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/637997101/medium.jpg",
+      "kind": "id",
+      "pred": "Agaricus bisporus",
+      "max_prob": 0.9677,
+      "correct": true
+    },
+    {
+      "label": "Agaricus bisporus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\agaricus_bisporus_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/651520489/medium.jpg",
+      "kind": "id",
+      "pred": "Agaricus bisporus",
+      "max_prob": 0.9998,
+      "correct": true
+    },
+    {
+      "label": "Trametes versicolor",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\trametes_versicolor_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/759597001/medium.jpg",
+      "kind": "id",
+      "pred": "Trametes versicolor",
+      "max_prob": 0.3264,
+      "correct": true
+    },
+    {
+      "label": "Trametes versicolor",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\trametes_versicolor_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/315417757/medium.jpg",
+      "kind": "id",
+      "pred": "Trametes versicolor",
+      "max_prob": 0.42,
+      "correct": true
+    },
+    {
+      "label": "Chlorophyllum molybdites",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\chlorophyllum_molybdites_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64826724/medium.jpeg",
+      "kind": "id",
+      "pred": "Chlorophyllum molybdites",
+      "max_prob": 1.0,
+      "correct": true
+    },
+    {
+      "label": "Chlorophyllum molybdites",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\chlorophyllum_molybdites_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1117789/medium.jpg",
+      "kind": "id",
+      "pred": "Chlorophyllum molybdites",
+      "max_prob": 0.9977,
+      "correct": true
+    },
+    {
+      "label": "Lactarius indigo",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\lactarius_indigo_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/91531896/medium.jpg",
+      "kind": "id",
+      "pred": "Lactarius indigo",
+      "max_prob": 1.0,
+      "correct": true
+    },
+    {
+      "label": "Lactarius indigo",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\lactarius_indigo_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1473751/medium.JPG",
+      "kind": "id",
+      "pred": "Lactarius indigo",
+      "max_prob": 0.9998,
+      "correct": true
+    },
+    {
+      "label": "Schizophyllum commune",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\schizophyllum_commune_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/400873584/medium.jpeg",
+      "kind": "id",
+      "pred": "Schizophyllum commune",
+      "max_prob": 0.9999,
+      "correct": true
+    },
+    {
+      "label": "Schizophyllum commune",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\id\\schizophyllum_commune_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31009429/medium.jpg",
+      "kind": "id",
+      "pred": "Schizophyllum commune",
+      "max_prob": 0.9953,
+      "correct": true
+    }
+  ],
+  "ood_results": [
+    {
+      "label": "Quercus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\quercus_1.jpg",
+      "source_url": "cache",
+      "kind": "ood",
+      "pred": "Stereum ostrea",
+      "max_prob": 0.2496
+    },
+    {
+      "label": "Quercus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\quercus_2.jpg",
+      "source_url": "cache",
+      "kind": "ood",
+      "pred": "Psilocybe zapotecorum",
+      "max_prob": 0.8503
+    },
+    {
+      "label": "Quercus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\quercus_3.jpg",
+      "source_url": "cache",
+      "kind": "ood",
+      "pred": "Cookeina speciosa",
+      "max_prob": 0.2019
+    },
+    {
+      "label": "Bryophyta",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\bryophyta_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/631535310/original.jpg",
+      "kind": "ood",
+      "pred": "Cerrena hydnoides",
+      "max_prob": 0.4122
+    },
+    {
+      "label": "Bryophyta",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\bryophyta_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/656607940/original.jpg",
+      "kind": "ood",
+      "pred": "Cerrena hydnoides",
+      "max_prob": 0.243
+    },
+    {
+      "label": "Bryophyta",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\bryophyta_3.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/765371644/original.jpg",
+      "kind": "ood",
+      "pred": "Aseroe rubra",
+      "max_prob": 0.2981
+    },
+    {
+      "label": "Orchidaceae",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\orchidaceae_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/84241825/medium.jpeg",
+      "kind": "ood",
+      "pred": "Trogia cantharelloides",
+      "max_prob": 0.8787
+    },
+    {
+      "label": "Orchidaceae",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\orchidaceae_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/660520178/medium.jpg",
+      "kind": "ood",
+      "pred": "Marasmius berteroi",
+      "max_prob": 0.2157
+    },
+    {
+      "label": "Orchidaceae",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\orchidaceae_3.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/395249807/medium.jpeg",
+      "kind": "ood",
+      "pred": "Leucocoprinus birnbaumii",
+      "max_prob": 0.3229
+    },
+    {
+      "label": "Polypodiopsida",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\polypodiopsida_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604889528/original.jpg",
+      "kind": "ood",
+      "pred": "Schizophyllum commune",
+      "max_prob": 0.1617
+    },
+    {
+      "label": "Polypodiopsida",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\polypodiopsida_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/607996469/original.jpg",
+      "kind": "ood",
+      "pred": "Favolus tenuiculus",
+      "max_prob": 0.2912
+    },
+    {
+      "label": "Polypodiopsida",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\polypodiopsida_3.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/606915749/original.jpg",
+      "kind": "ood",
+      "pred": "Cookeina speciosa",
+      "max_prob": 0.3661
+    },
+    {
+      "label": "Lepidoptera",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\lepidoptera_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604010373/medium.jpg",
+      "kind": "ood",
+      "pred": "Tremella mesenterica",
+      "max_prob": 0.2087
+    },
+    {
+      "label": "Lepidoptera",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\lepidoptera_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65558883/medium.jpg",
+      "kind": "ood",
+      "pred": "Tremella fuciformis",
+      "max_prob": 0.5131
+    },
+    {
+      "label": "Lepidoptera",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\lepidoptera_3.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544088515/medium.jpg",
+      "kind": "ood",
+      "pred": "Cyathus striatus",
+      "max_prob": 0.2022
+    },
+    {
+      "label": "Pinus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\pinus_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/249640500/medium.jpeg",
+      "kind": "ood",
+      "pred": "Coprinellus disseminatus",
+      "max_prob": 0.1486
+    },
+    {
+      "label": "Pinus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\pinus_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/69080365/medium.jpg",
+      "kind": "ood",
+      "pred": "Lycoperdon perlatum",
+      "max_prob": 0.2793
+    },
+    {
+      "label": "Pinus",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\pinus_3.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52266554/medium.jpg",
+      "kind": "ood",
+      "pred": "Stereum ostrea",
+      "max_prob": 0.2034
+    },
+    {
+      "label": "Bromeliaceae",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\bromeliaceae_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605106466/original.jpg",
+      "kind": "ood",
+      "pred": "Tremella mesenterica",
+      "max_prob": 0.6926
+    },
+    {
+      "label": "Bromeliaceae",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\bromeliaceae_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604876629/original.jpg",
+      "kind": "ood",
+      "pred": "Ganoderma applanatum",
+      "max_prob": 0.7637
+    },
+    {
+      "label": "Bromeliaceae",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\bromeliaceae_3.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605177365/original.jpg",
+      "kind": "ood",
+      "pred": "Stereum ostrea",
+      "max_prob": 0.1613
+    },
+    {
+      "label": "Musci",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\musci_1.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/688421644/medium.jpg",
+      "kind": "ood",
+      "pred": "Cookeina speciosa",
+      "max_prob": 0.8478
+    },
+    {
+      "label": "Musci",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\musci_2.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175162651/medium.jpeg",
+      "kind": "ood",
+      "pred": "Cerrena hydnoides",
+      "max_prob": 0.3214
+    },
+    {
+      "label": "Musci",
+      "path": "C:\\Users\\USUARIO\\Desktop\\Proyectos\\FungiTastic_Project\\FungiColombia-App\\data\\openset_eval\\ood\\musci_3.jpg",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/292030373/medium.jpeg",
+      "kind": "ood",
+      "pred": "Cyathus striatus",
+      "max_prob": 0.4704
+    }
+  ]
+}

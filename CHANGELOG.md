@@ -4,6 +4,22 @@ Todos los cambios notables de **FungiColombia** se documentan en este archivo si
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-20
+
+### Added
+- **66 Miniaturas de Referencia Offline en la Guía (`1.47 MB` total):**
+  - Descargadas con licencias abiertas (`CC0 / CC-BY / CC-BY-NC`) desde iNaturalist / GBIF (`ml_pipeline/fetch_species_thumbnails.py`), recortadas a `320×320` JPEG progresivo en `mobile_flutter/assets/species_thumbs/` con atribuciones en `assets/data/species_thumbs_attribution.json`.
+  - Integradas en `CatalogScreen` (`60×60` redondeada con caché) y en `SpeciesDetailScreen` (banner fotográfico `220 px`).
+- **Backend y Panel de Curación para Oracle Cloud Always Free (`backend_oracle/`):**
+  - FastAPI + SQLite WAL + Docker Compose + Caddy (HTTPS automático), Landing Page `/` con descarga directa APK, Política de Privacidad pública `/privacy` lista para Google Play Store, API de aportes `POST /api/v1/contributions` y panel privado `/admin` (HTTP Basic Auth) para aprobar/corregir/rechazar fotos y exportar `manifest.csv`.
+- **Calibración Empírica Open-Set (`ml_pipeline/calibrate_openset.py`):**
+  - Evaluada con `24` hongos ciegos de 12 especies + `24` imágenes OOD de naturaleza colombiana (plantas, musgos, orquídeas, helechos, mariposas, pinos, bromelias).
+  - Umbral calibrado de `0.65` → **`0.90`** (`OOD_reject: 79.17% → 100.00%`, `ID_acc_kept: 100.00%`, `Balanced: 83.33% → 89.58%`).
+
+### Changed
+- Actualizados `fungicolombia_config.json`, `BiosecurityEvaluator.defaultOpenSetThreshold` y `InfoScreen` al umbral calibrado `0.90` (`90 %`).
+- Pruebas unitarias actualizadas para verificar existencia de las 66 miniaturas y consistencia del umbral `tau`.
+
 ## [2.0.0] - 2026-12-11
 
 ### Added

@@ -200,14 +200,21 @@ class _CatalogScreenState extends State<CatalogScreen> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 48,
-              height: 56,
-              decoration: BoxDecoration(
-                color: AppTheme.mist,
-                borderRadius: BorderRadius.circular(10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: SizedBox(
+                width: 60,
+                height: 60,
+                child: Image.asset(
+                  species.thumbAssetPath,
+                  fit: BoxFit.cover,
+                  cacheWidth: 160,
+                  errorBuilder: (_, _, _) => Container(
+                    color: AppTheme.mist,
+                    child: const Center(child: FungiMark(size: 36)),
+                  ),
+                ),
               ),
-              child: const Center(child: FungiMark(size: 36)),
             ),
             const SizedBox(width: 14),
             Expanded(

@@ -36,8 +36,18 @@ void main() {
       File('assets/models/fungicolombia_config.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     expect(cfg['model_file'], 'fungicolombia.onnx');
+    expect(
+      (cfg['open_set_confidence_threshold'] as num).toDouble(),
+      BiosecurityEvaluator.defaultOpenSetThreshold,
+    );
     final labels = (cfg['labels'] as List<dynamic>).cast<String>();
     expect(labels.length, 66);
+
+    for (final sp in repo.species) {
+      final thumb = File(sp.thumbAssetPath);
+      expect(thumb.existsSync(), isTrue, reason: 'Missing thumb for ${sp.id}');
+      expect(thumb.lengthSync(), greaterThan(1024), reason: 'Empty thumb for ${sp.id}');
+    }
   });
 
   test('BiosecurityEvaluator triggers Open-Set unknown when maxProb < tau', () {
@@ -85,11 +95,21 @@ void main() {
       probabilities: [0.70, 0.20, 0.10],
       labels: labels,
       speciesByName: speciesMap,
+      openSetThreshold: 0.65,
     );
 
     expect(res.isUnknownOpenSet, isFalse);
     expect(res.hasBiosecurityAlert, isTrue);
     expect(res.biosecurityMatches.first.scientificName, 'Chlorophyllum molybdites');
+
+    // Also ensure biosecurity alert still fires under calibrated defaultOpenSetThreshold (0.90)
+    final resStrict = BiosecurityEvaluator.evaluate(
+      probabilities: [0.70, 0.20, 0.10],
+      labels: labels,
+      speciesByName: speciesMap,
+    );
+    expect(resStrict.isUnknownOpenSet, isTrue);
+    expect(resStrict.hasBiosecurityAlert, isTrue);
   });
 
   test('ClassifierService.ensureProbabilities converts raw logits to probabilities', () {
