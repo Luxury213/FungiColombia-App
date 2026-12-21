@@ -20,10 +20,12 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
+from urllib.parse import urlparse
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile, status
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile, status
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, StreamingResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
 UPLOADS_DIR = DATA_DIR / "uploads"
@@ -39,10 +41,45 @@ APK_DOWNLOAD_URL = os.getenv(
 CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "contacto@fungicolombia.local")
 APP_VERSION = os.getenv("APP_VERSION", "2.1.0")
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
+MAX_STORAGE_BYTES = int(os.getenv("MAX_STORAGE_BYTES", str(2 * 1024 * 1024 * 1024)))  # 2 GB
+MIN_IMAGE_DIM = 16
+MAX_IMAGE_DIM = 8192
 ALLOWED_TYPES = {"image/jpeg": ".jpg", "image/jpg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
 
 security = HTTPBasic()
-app = FastAPI(title="FungiColombia API", version=APP_VERSION)
+app = FastAPI(
+    title="FungiColombia API",
+    version=APP_VERSION,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
+
+
+def current_uploads_bytes() -> int:
+    if not UPLOADS_DIR.exists():
+        return 0
+    return sum(p.stat().st_size for p in UPLOADS_DIR.rglob("*") if p.is_file())
+
+
+def sanitize_image_to_jpeg(raw: bytes) -> bytes:
+    """Validate real image bytes, strip all EXIF metadata, and re-encode as clean JPEG."""
+    try:
+        with Image.open(io.BytesIO(raw)) as im:
+            im.load()
+            w, h = im.size
+            if not (MIN_IMAGE_DIM <= w <= MAX_IMAGE_DIM and MIN_IMAGE_DIM <= h <= MAX_IMAGE_DIM):
+                raise ValueError("Dimensiones de imagen fuera de rango")
+            oriented = ImageOps.exif_transpose(im)
+            rgb = oriented.convert("RGB")
+            out = io.BytesIO()
+            rgb.save(out, format="JPEG", quality=90, optimize=True)
+            return out.getvalue()
+    except (UnidentifiedImageError, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail="Archivo de imagen inválido o corrupto",
+        ) from exc
 
 
 def slugify_species(name: str) -> str:
@@ -288,12 +325,19 @@ async def create_contribution(
     if len(raw) == 0 or len(raw) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail="Tamaño de imagen inválido (máx 10 MB)")
 
+    clean_jpeg = sanitize_image_to_jpeg(raw)
+    if current_uploads_bytes() + len(clean_jpeg) > MAX_STORAGE_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_507_INSUFFICIENT_STORAGE,
+            detail="Cuota de almacenamiento alcanzada",
+        )
+
     obs_id = str(uuid.uuid4())
     slug = slugify_species(confirmed_species or predicted_species)
-    rel_path = f"{slug}/{obs_id}{ext}"
+    rel_path = f"{slug}/{obs_id}.jpg"
     dest = UPLOADS_DIR / rel_path
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(raw)
+    dest.write_bytes(clean_jpeg)
 
     now_iso = datetime.now(timezone.utc).isoformat()
     with get_db() as conn:
@@ -431,10 +475,18 @@ def admin_media(obs_id: str, _user: str = Depends(require_admin)) -> FileRespons
 @app.post("/admin/contributions/{obs_id}/review")
 def review_contribution(
     obs_id: str,
+    request: Request,
     decision: str = Form(..., pattern="^(approved|rejected|pending)$"),
     reviewer_species: str = Form(""),
     _user: str = Depends(require_admin),
 ) -> RedirectResponse:
+    expected_host = request.headers.get("host") or request.url.netloc
+    for hdr_name in ("origin", "referer"):
+        hdr_val = request.headers.get(hdr_name)
+        if hdr_val:
+            parsed_host = urlparse(hdr_val).netloc
+            if parsed_host and parsed_host != expected_host:
+                raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Origen no permitido")
     with get_db() as conn:
         row = conn.execute("SELECT confirmed_species FROM contributions WHERE id = ?", (obs_id,)).fetchone()
         if not row:

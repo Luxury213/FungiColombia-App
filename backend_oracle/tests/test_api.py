@@ -3,11 +3,25 @@
 from __future__ import annotations
 
 import importlib
-import os
+import io
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from PIL import Image
+
+
+def make_test_jpeg(with_exif: bool = False) -> bytes:
+    im = Image.new("RGB", (64, 64), color=(34, 120, 62))
+    buf = io.BytesIO()
+    if with_exif:
+        exif = im.getexif()
+        exif[271] = "TestCameraBrand"
+        exif[272] = "TestModelX"
+        im.save(buf, format="JPEG", exif=exif.tobytes())
+    else:
+        im.save(buf, format="JPEG")
+    return buf.getvalue()
 
 
 @pytest.fixture()
@@ -17,6 +31,7 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     monkeypatch.setenv("ADMIN_PASSWORD", "test-secret-123")
     monkeypatch.setenv("APP_UPLOAD_TOKEN", "")
     monkeypatch.setenv("CONTACT_EMAIL", "test@fungicolombia.local")
+    monkeypatch.delenv("MAX_STORAGE_BYTES", raising=False)
 
     import app.main as main_mod
 
@@ -41,6 +56,11 @@ def test_health_and_public_pages(client: TestClient) -> None:
     assert "Política de Privacidad" in privacy.text
     assert "test@fungicolombia.local" in privacy.text
 
+    # Public API docs must be disabled
+    assert client.get("/docs").status_code == 404
+    assert client.get("/redoc").status_code == 404
+    assert client.get("/openapi.json").status_code == 404
+
 
 def test_admin_requires_auth(client: TestClient) -> None:
     assert client.get("/admin").status_code == 401
@@ -63,11 +83,25 @@ def test_upload_review_and_export_flow(client: TestClient) -> None:
     )
     assert bad.status_code == 415
 
-    # Valid upload
-    jpeg = b"\xff\xd8\xff\xe0" + b"\x00" * 64 + b"\xff\xd9"
+    # Reject spoofed content-type
+    spoof = client.post(
+        "/api/v1/contributions",
+        files={"image": ("evil.jpg", b"<html>evil</html>", "image/jpeg")},
+        data={
+            "predicted_species": "Amanita muscaria",
+            "confirmed_species": "Amanita muscaria",
+            "confidence": "0.95",
+        },
+    )
+    assert spoof.status_code == 415
+
+    # Valid upload with EXIF metadata -> stored JPEG must have EXIF stripped
+    jpeg_with_exif = make_test_jpeg(with_exif=True)
+    assert len(Image.open(io.BytesIO(jpeg_with_exif)).getexif()) > 0
+
     up = client.post(
         "/api/v1/contributions",
-        files={"image": ("sample.jpg", jpeg, "image/jpeg")},
+        files={"image": ("sample.jpg", jpeg_with_exif, "image/jpeg")},
         data={
             "predicted_species": "Suillus luteus",
             "confirmed_species": "Suillus luteus",
@@ -86,10 +120,22 @@ def test_upload_review_and_export_flow(client: TestClient) -> None:
     # Health reflects pending=1
     assert client.get("/health").json()["contributions"]["pending"] == 1
 
-    # Admin can fetch uploaded media
+    # Admin can fetch uploaded media and EXIF is stripped
     media = client.get(f"/admin/media/{obs_id}", auth=("admin", "test-secret-123"))
     assert media.status_code == 200
-    assert media.content == jpeg
+    stored_img = Image.open(io.BytesIO(media.content))
+    assert stored_img.format == "JPEG"
+    assert len(stored_img.getexif()) == 0
+
+    # Cross-origin CSRF attempt must be rejected
+    csrf = client.post(
+        f"/admin/contributions/{obs_id}/review",
+        data={"decision": "rejected", "reviewer_species": "Suillus luteus"},
+        headers={"Origin": "https://evil.example"},
+        auth=("admin", "test-secret-123"),
+        follow_redirects=False,
+    )
+    assert csrf.status_code == 403
 
     # Admin approves and corrects species label
     rev = client.post(
@@ -106,3 +152,26 @@ def test_upload_review_and_export_flow(client: TestClient) -> None:
     assert obs_id in csv_res.text
     assert "Suillus luteus" in csv_res.text
     assert client.get("/health").json()["contributions"]["approved"] == 1
+
+
+def test_storage_quota_returns_507(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("ADMIN_USER", "admin")
+    monkeypatch.setenv("ADMIN_PASSWORD", "test-secret-123")
+    monkeypatch.setenv("MAX_STORAGE_BYTES", "50")
+
+    import app.main as main_mod
+
+    importlib.reload(main_mod)
+    c = TestClient(main_mod.app)
+
+    res = c.post(
+        "/api/v1/contributions",
+        files={"image": ("sample.jpg", make_test_jpeg(), "image/jpeg")},
+        data={
+            "predicted_species": "Suillus luteus",
+            "confirmed_species": "Suillus luteus",
+            "confidence": "0.90",
+        },
+    )
+    assert res.status_code == 507
