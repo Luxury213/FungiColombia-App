@@ -4,6 +4,31 @@ Todos los cambios notables de **FungiColombia** se documentan en este archivo si
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-20
+
+### Security
+- **Validación real de imágenes y limpieza EXIF (`backend_oracle/`):**
+  - Verificación estricta del archivo recibido con `Pillow` (`16×16` a `8192×8192`), corrección de orientación y re-codificación a JPEG limpio eliminando todos los metadatos EXIF (modelo de cámara, hora, GPS embebido).
+  - Archivos falsificados con `Content-Type: image/jpeg` ahora son rechazados con `HTTP 415`.
+- **Protección contra abuso y llenado de disco:**
+  - Cuota de almacenamiento configurable (`MAX_STORAGE_BYTES`, por defecto `2 GB`) en el backend (`HTTP 507` al superarla).
+  - Rate limiting en Nginx (`10 req/min` en `/api/v1/contributions` con burst `5` y `5 req/min` en `/admin` con burst `10`, devolviendo `HTTP 429`).
+- **Endurecimiento del servidor y cabeceras HTTP:**
+  - Documentación pública Swagger/ReDoc/OpenAPI desactivada (`/docs`, `/redoc`, `/openapi.json` → `HTTP 404`).
+  - `server_tokens off;` y cabeceras `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` y `Permissions-Policy`.
+- **Protección CSRF en `/admin`:**
+  - `POST /admin/contributions/{obs_id}/review` valida `Origin`/`Referer` contra el host esperado (`HTTP 403` ante peticiones cruzadas).
+- **Hardening en Android y repositorio:**
+  - `android:allowBackup="false"` en `AndroidManifest.xml` para proteger la bitácora local SQLite frente a extracciones por ADB backup.
+  - Exclusión preventiva en `.gitignore` para `*.key`, `*.pem`, `*.db`, `*.sqlite*`, `*.jks` y `*.keystore`.
+
+### Changed
+- **Migración de sincronización a Oracle Cloud Always Free (`DatasetSyncService`):**
+  - La app Flutter sincroniza ahora aportes consentidos vía `POST multipart/form-data` directamente contra `https://fungicolombia.duckdns.org/api/v1/contributions` (con HTTPS Let's Encrypt automático).
+  - `LocalHistoryDb` añade soporte `dbPathOverride` y `close()` para pruebas aisladas con SQLite temporal.
+  - Declarada `http_parser: ^4.1.0` como dependencia directa en `pubspec.yaml`.
+- Pruebas unitarias ampliadas en Flutter (`9/9`) y backend FastAPI (`4/4`).
+
 ## [2.1.0] - 2026-12-20
 
 ### Added

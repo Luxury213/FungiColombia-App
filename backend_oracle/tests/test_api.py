@@ -110,7 +110,7 @@ def test_upload_review_and_export_flow(client: TestClient) -> None:
             "biosecurity_alert": "false",
             "latitude": "4.65",
             "longitude": "-74.05",
-            "app_version": "2.1.0",
+            "app_version": "2.2.0",
         },
     )
     assert up.status_code == 201

@@ -39,7 +39,7 @@ APK_DOWNLOAD_URL = os.getenv(
     "https://github.com/Luxury213/FungiColombia-App/releases/latest/download/app-arm64-v8a-release.apk",
 )
 CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "contacto@fungicolombia.local")
-APP_VERSION = os.getenv("APP_VERSION", "2.1.0")
+APP_VERSION = os.getenv("APP_VERSION", "2.2.0")
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
 MAX_STORAGE_BYTES = int(os.getenv("MAX_STORAGE_BYTES", str(2 * 1024 * 1024 * 1024)))  # 2 GB
 MIN_IMAGE_DIM = 16
@@ -108,7 +108,7 @@ def init_db() -> None:
                 review_status TEXT NOT NULL DEFAULT 'pending'
                     CHECK (review_status IN ('pending', 'approved', 'rejected')),
                 reviewer_species TEXT,
-                app_version TEXT NOT NULL DEFAULT '2.1.0'
+                app_version TEXT NOT NULL DEFAULT '2.2.0'
             )
             """
         )
@@ -310,7 +310,7 @@ async def create_contribution(
     biosecurity_alert: bool = Form(False),
     latitude: float | None = Form(None),
     longitude: float | None = Form(None),
-    app_version: str = Form("2.1.0"),
+    app_version: str = Form("2.2.0"),
     upload_token: str = Form(""),
 ) -> dict[str, str]:
     if APP_UPLOAD_TOKEN and not secrets.compare_digest(upload_token, APP_UPLOAD_TOKEN):

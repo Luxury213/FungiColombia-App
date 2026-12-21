@@ -297,7 +297,7 @@ void main() {
       expect(bodyText, contains('name="longitude"'));
       expect(bodyText, contains('-76.532'));
       expect(bodyText, contains('name="app_version"'));
-      expect(bodyText, contains('2.1.0'));
+      expect(bodyText, contains('2.2.0'));
       expect(bodyText, contains('name="image"; filename="sample.jpg"'));
       expect(bodyText, contains('content-type: image/jpeg'));
 
